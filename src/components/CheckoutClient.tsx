@@ -407,6 +407,9 @@ export function CheckoutClient(props: CheckoutSummaryProps) {
                 <h3 className="font-heading text-xl font-extrabold text-[#14253D]">
                   Home Tuition Fee — To Be Discussed
                 </h3>
+                <p className="font-bengali mt-0.5 text-sm font-bold text-[#3B6B42]">
+                  হোম টিউশন ফি — আলোচনার মাধ্যমে নির্ধারিত হবে
+                </p>
                 <p className="mt-1.5 text-sm font-medium text-[#14253D]/85">
                   Thank you! Your offline home tuition request for Shantipur has
                   been saved under Registration ID{" "}
@@ -438,7 +441,12 @@ export function CheckoutClient(props: CheckoutSummaryProps) {
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm font-extrabold text-[#14253D]">
                   <span className="flex items-center gap-2">
                     <Tag className="h-4 w-4 text-[#6B9B72]" />
-                    <span>Promotional Coupon</span>
+                    <span>
+                      Promotional Coupon{" "}
+                      <span className="font-bengali text-xs font-semibold text-[#14253D]/75">
+                        / কুপন কোড
+                      </span>
+                    </span>
                   </span>
                   <span className="rounded-full bg-[#6B9B72]/15 px-2.5 py-0.5 text-[11px] font-extrabold text-[#2E5E35]">
                     Code VT05 &bull; 5% OFF

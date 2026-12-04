@@ -3,11 +3,13 @@ import React from "react";
 
 interface AcademyHeaderProps {
   title?: string;
+  bengaliTitle?: string;
   showInstructorBadge?: boolean;
 }
 
 export function AcademyHeader({
   title = "Student Registration Form",
+  bengaliTitle = "শিক্ষার্থী নিবন্ধন ও ভর্তি ফর্ম",
   showInstructorBadge = true,
 }: AcademyHeaderProps) {
   return (
@@ -112,6 +114,12 @@ export function AcademyHeader({
           />
         </svg>
       </div>
+
+      {bengaliTitle && (
+        <p className="font-bengali mt-1.5 text-sm font-bold text-[#14253D]/75 sm:text-base">
+          {bengaliTitle}
+        </p>
+      )}
     </header>
   );
 }
