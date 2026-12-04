@@ -64,7 +64,8 @@ function setupVigyanTirthaGoogleForm() {
     }
   }
 
-  var ss = SpreadsheetApp.create("Vigyan Tirtha - Paid Student Admissions (Responses)");
+  var targetSheetId = "1I1QURY_SoL9ogW_EkSqZtNxWJEupLeZlynEPlKrRo9U";
+  var ss = SpreadsheetApp.openById(targetSheetId);
   form.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
 
   var props = PropertiesService.getScriptProperties();
