@@ -5,6 +5,7 @@ import { CheckCircle2 } from "lucide-react";
 import { AcademyHeader } from "@/components/AcademyHeader";
 import { DecorativeBackdrop } from "@/components/DecorativeBackdrop";
 import { PrintButton } from "@/components/PrintButton";
+import { SiteFooter } from "@/components/SiteFooter";
 import { formatInrFromPaise } from "@/lib/pricing";
 import { hasAuthorizedCheckoutAccess } from "@/lib/security";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -166,6 +167,7 @@ export default async function AdmissionSuccessPage({
             </Link>
           </div>
         </div>
+        <SiteFooter />
       </main>
     </div>
   );

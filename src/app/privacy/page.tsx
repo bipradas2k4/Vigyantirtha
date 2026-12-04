@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { AcademyHeader } from "@/components/AcademyHeader";
 import { DecorativeBackdrop } from "@/components/DecorativeBackdrop";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export default function PrivacyPage() {
+  const contactEmail =
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "bimandas2k7@gmail.com";
+
   return (
     <div className="relative min-h-screen pb-16 pt-8">
       <DecorativeBackdrop />
@@ -17,29 +21,39 @@ export default function PrivacyPage() {
               1. Information We Collect
             </h3>
             <p>
-              We collect student and parent/guardian contact details, school,
-              board, class, subjects, and service location solely to process
-              admission, coordinate schedules, and manage fee payments.
+              We collect student and parent/guardian names, phone numbers,
+              optional email/date of birth, school, board, class, subjects, and
+              service location solely for admission processing, batch
+              coordination, academic communication, and fee receipts.
             </p>
           </section>
           <section className="space-y-2">
             <h3 className="font-heading text-lg font-bold">
-              2. Payment Security
+              2. Payment Security (Razorpay)
             </h3>
             <p>
-              All online payments are processed via Razorpay. Vigyan Tirtha
-              Science Academy never stores card numbers, CVVs, or UPI PINs on
-              its servers.
+              All online fee payments are processed securely through Razorpay.
+              Vigyan Tirtha Science Academy never collects or stores debit/credit
+              card numbers, CVVs, netbanking passwords, or UPI PINs.
             </p>
           </section>
           <section className="space-y-2">
             <h3 className="font-heading text-lg font-bold">
-              3. Restricted Access
+              3. Data Protection &amp; Grievance Contact
             </h3>
             <p>
-              Student and parent records are protected by strict access controls
-              and are accessible only to authorized academy administration for
-              admission, communication, and academic purposes.
+              Student and parent records are protected by strict server-side
+              access controls and row-level database security, accessible only
+              to authorized academy administration (Bipra Das). We never sell or
+              share student data with third-party marketers. For data queries or
+              corrections, contact{" "}
+              <a
+                href={`mailto:${contactEmail}`}
+                className="text-[#5A83A6] underline"
+              >
+                {contactEmail}
+              </a>{" "}
+              (Shantipur, Nadia District, West Bengal &ndash; 741404).
             </p>
           </section>
           <div className="pt-2">
@@ -51,6 +65,7 @@ export default function PrivacyPage() {
             </Link>
           </div>
         </div>
+        <SiteFooter />
       </main>
     </div>
   );

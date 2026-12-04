@@ -292,12 +292,23 @@ export function RegistrationForm({
         }),
       });
 
-      const data = (await res.json()) as {
-        ok: boolean;
+      const rawText = await res.text();
+      let data: {
+        ok?: boolean;
         error?: string;
         fieldErrors?: Record<string, string[]>;
         checkoutUrl?: string;
-      };
+      } = {};
+
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        setGlobalError(
+          `Server returned an unexpected response (HTTP ${res.status}). Please verify Supabase database setup and environment variables.`
+        );
+        setIsSubmitting(false);
+        return;
+      }
 
       if (!res.ok || !data.ok || !data.checkoutUrl) {
         if (data.fieldErrors) {
@@ -420,13 +431,13 @@ export function RegistrationForm({
                 required
                 error={getErr("gender")}
               >
-                <div className="grid grid-cols-2 gap-2 pt-1">
+                <div className="flex flex-wrap gap-2 pt-1">
                   {GENDERS.map((g) => {
                     const selected = form.gender === g;
                     return (
                       <label
                         key={g}
-                        className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition sm:text-sm ${
+                        className={`flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl border px-3 py-2 text-xs font-bold transition ${
                           selected
                             ? "border-[#6B9B72] bg-[#6B9B72]/12 text-[#14253D]"
                             : "border-[#7298B5]/40 bg-[#FFFDF9] text-[#14253D]/80 hover:border-[#7298B5]"

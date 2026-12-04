@@ -73,7 +73,20 @@ export async function POST(request: Request) {
     );
   }
 
-  const supabase = getSupabaseAdminClient();
+  let supabase;
+  try {
+    supabase = getSupabaseAdminClient();
+  } catch (envErr) {
+    console.error("Supabase server config error:", envErr);
+    return NextResponse.json(
+      {
+        ok: false,
+        error:
+          "Database connection is not configured yet on the server (missing SUPABASE_SECRET_KEY).",
+      },
+      { status: 503 }
+    );
+  }
 
   const { data: studentRow, error: studentError } = await supabase
     .from("students")
@@ -93,7 +106,12 @@ export async function POST(request: Request) {
   if (studentError || !studentRow) {
     console.error("Student insert failed:", studentError?.message);
     return NextResponse.json(
-      { ok: false, error: "Could not save student details. Please try again." },
+      {
+        ok: false,
+        error: studentError?.message?.includes("does not exist")
+          ? "Database tables have not been created yet. Please run the Supabase SQL migrations."
+          : "Could not save student details. Please try again.",
+      },
       { status: 500 }
     );
   }

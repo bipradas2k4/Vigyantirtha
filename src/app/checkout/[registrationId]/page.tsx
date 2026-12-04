@@ -5,6 +5,7 @@ import { Lock } from "lucide-react";
 import { AcademyHeader } from "@/components/AcademyHeader";
 import { CheckoutClient } from "@/components/CheckoutClient";
 import { DecorativeBackdrop } from "@/components/DecorativeBackdrop";
+import { SiteFooter } from "@/components/SiteFooter";
 import { hasAuthorizedCheckoutAccess } from "@/lib/security";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
@@ -135,6 +136,7 @@ export default async function CheckoutPage({
           paymentStatus={reg.payment_status}
           hasPendingOrder={Boolean(reg.razorpay_order_id)}
         />
+        <SiteFooter />
       </main>
     </div>
   );

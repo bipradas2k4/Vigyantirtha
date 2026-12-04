@@ -78,7 +78,20 @@ export async function POST(request: Request) {
     );
   }
 
-  const adminClient = getSupabaseAdminClient();
+  let adminClient;
+  try {
+    adminClient = getSupabaseAdminClient();
+  } catch (envErr) {
+    console.error("Admin login server config error:", envErr);
+    return NextResponse.json(
+      {
+        ok: false,
+        error:
+          "Server authentication is not configured yet (missing SUPABASE_SECRET_KEY).",
+      },
+      { status: 503 }
+    );
+  }
 
   // 1. Atomic rate-limit check BEFORE checking credentials (5 failed attempts / 60s)
   const { data: limitCheck, error: limitError } = await adminClient.rpc(
