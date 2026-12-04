@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { syncMasterExcelWorkbook } from "@/lib/excel";
+import { syncRegistrationToGoogleForm } from "@/lib/google-form";
 import { fetchRazorpayOrder, fetchRazorpayPayment } from "@/lib/razorpay";
 import {
   hasAuthorizedCheckoutAccess,
@@ -112,7 +113,10 @@ export async function POST(request: Request) {
           })
           .eq("id", reg.id);
 
-        await syncMasterExcelWorkbook(reg.id);
+        await Promise.all([
+          syncMasterExcelWorkbook(reg.id),
+          syncRegistrationToGoogleForm(reg.id),
+        ]);
         return NextResponse.json({ ok: true, status: "paid" });
       }
     }

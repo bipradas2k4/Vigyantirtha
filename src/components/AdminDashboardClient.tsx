@@ -1044,6 +1044,57 @@ export function AdminDashboardClient({
               </div>
             )}
 
+            {/* Google Form Sync Status */}
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
+              <div>
+                <span className="font-bold text-slate-500">
+                  Google Form Sync:
+                </span>{" "}
+                <span className="font-extrabold uppercase text-[#14253D]">
+                  {selectedRecord.google_form_sync_status || "pending"}
+                </span>
+                {selectedRecord.google_form_last_error && (
+                  <p className="mt-0.5 text-[11px] text-rose-600">
+                    {selectedRecord.google_form_last_error}
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={async () => {
+                  const res = await fetch("/api/admin/google-form/sync", {
+                    method: "POST",
+                    headers: {
+                      "Content-Type": "application/json",
+                      "x-csrf-token": getCookieValue("vt_admin_csrf"),
+                    },
+                    body: JSON.stringify({
+                      registrationId: selectedRecord.id,
+                      forceResync: true,
+                    }),
+                  });
+                  const d = (await res.json()) as {
+                    ok?: boolean;
+                    skipped?: boolean;
+                    error?: string;
+                  };
+                  if (!res.ok || !d.ok) {
+                    setToast(d.error || "Google Form sync failed.");
+                    return;
+                  }
+                  setToast(
+                    d.skipped
+                      ? "Set GOOGLE_FORM_WEBHOOK_URL & GOOGLE_FORM_WEBHOOK_SECRET first."
+                      : "Student record synced to Google Form!"
+                  );
+                  await fetchData();
+                }}
+                className="cursor-pointer rounded-lg border border-[#6B9B72] bg-white px-2.5 py-1 font-bold text-[#1B5E3A] hover:bg-[#6B9B72]/10"
+              >
+                Sync to Google Form
+              </button>
+            </div>
+
             {/* Payment Transactions */}
             <div className="mt-4">
               <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">

@@ -532,69 +532,112 @@ describe("API Routes End-to-End Integration", () => {
     expect(badVerify.status).toBe(400);
     expect(db.registrations[0].payment_status).toBe("pending");
 
-    // 7. Valid Razorpay signature + captured payment confirms admission
+    // 7. Valid Razorpay signature + captured payment confirms admission & auto-submits Google Form once
+    process.env.GOOGLE_FORM_WEBHOOK_URL =
+      "https://script.google.com/macros/s/mock_exec/exec";
+    process.env.GOOGLE_FORM_WEBHOOK_SECRET = "gform_secret_test_123";
+    const gformCalls: Array<{ url: string; body: Record<string, unknown> }> =
+      [];
+    const originalFetch = global.fetch;
+    global.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const urlStr = String(input);
+      if (urlStr.includes("script.google.com")) {
+        gformCalls.push({
+          url: urlStr,
+          body: JSON.parse(String(init?.body || "{}")) as Record<
+            string,
+            unknown
+          >,
+        });
+        return new Response(JSON.stringify({ ok: true, responseId: "resp_1" }), {
+          status: 200,
+        });
+      }
+      return originalFetch(input, init);
+    }) as typeof fetch;
+
     const validSig = crypto
       .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET!)
       .update(`${orderJson.orderId}|pay_test_001`)
       .digest("hex");
 
-    const okVerify = await verifyPost(
-      makeReq("https://vigyantirtha.vercel.app/api/payment/verify", "POST", {
-        registrationCode: code,
-        razorpay_order_id: orderJson.orderId,
-        razorpay_payment_id: "pay_test_001",
-        razorpay_signature: validSig,
-      })
-    );
-    expect(okVerify.status).toBe(200);
-    expect(db.registrations[0].payment_status).toBe("paid");
-    expect(db.registrations[0].registration_status).toBe("confirmed");
+    try {
+      const okVerify = await verifyPost(
+        makeReq("https://vigyantirtha.vercel.app/api/payment/verify", "POST", {
+          registrationCode: code,
+          razorpay_order_id: orderJson.orderId,
+          razorpay_payment_id: "pay_test_001",
+          razorpay_signature: validSig,
+        })
+      );
+      expect(okVerify.status).toBe(200);
+      expect(db.registrations[0].payment_status).toBe("paid");
+      expect(db.registrations[0].registration_status).toBe("confirmed");
+      expect(db.registrations[0].google_form_sync_status).toBe("synced");
+      expect(gformCalls.length).toBe(1);
+      expect(
+        (gformCalls[0].body.fields as Record<string, string>)[
+          "Final Paid Amount (INR)"
+        ]
+      ).toBe("474.05");
+      expect(
+        (gformCalls[0].body.fields as Record<string, string>)[
+          "Razorpay Payment ID"
+        ]
+      ).toBe("pay_test_001");
 
-    // 8. Webhook signature verification & duplicate idempotency
-    const webhookBody = JSON.stringify({
-      event: "payment.captured",
-      payload: {
-        payment: {
-          entity: {
-            id: "pay_test_001",
-            order_id: orderJson.orderId,
-            amount: 47405,
-            currency: "INR",
-            status: "captured",
-            method: "upi",
+      // 8. Webhook signature verification & duplicate idempotency (and no duplicate Google Form submit)
+      const webhookBody = JSON.stringify({
+        event: "payment.captured",
+        payload: {
+          payment: {
+            entity: {
+              id: "pay_test_001",
+              order_id: orderJson.orderId,
+              amount: 47405,
+              currency: "INR",
+              status: "captured",
+              method: "upi",
+            },
           },
         },
-      },
-    });
-    const whSig = crypto
-      .createHmac("sha256", process.env.RAZORPAY_WEBHOOK_SECRET!)
-      .update(webhookBody)
-      .digest("hex");
+      });
+      const whSig = crypto
+        .createHmac("sha256", process.env.RAZORPAY_WEBHOOK_SECRET!)
+        .update(webhookBody)
+        .digest("hex");
 
-    const wh1 = await webhookPost(
-      new Request("https://vigyantirtha.vercel.app/api/payment/webhook", {
-        method: "POST",
-        headers: {
-          "x-razorpay-signature": whSig,
-          "x-razorpay-event-id": "evt_unique_1",
-        },
-        body: webhookBody,
-      })
-    );
-    expect(wh1.status).toBe(200);
+      const wh1 = await webhookPost(
+        new Request("https://vigyantirtha.vercel.app/api/payment/webhook", {
+          method: "POST",
+          headers: {
+            "x-razorpay-signature": whSig,
+            "x-razorpay-event-id": "evt_unique_1",
+          },
+          body: webhookBody,
+        })
+      );
+      expect(wh1.status).toBe(200);
+      expect(gformCalls.length).toBe(1);
 
-    const wh2 = await webhookPost(
-      new Request("https://vigyantirtha.vercel.app/api/payment/webhook", {
-        method: "POST",
-        headers: {
-          "x-razorpay-signature": whSig,
-          "x-razorpay-event-id": "evt_unique_1",
-        },
-        body: webhookBody,
-      })
-    );
-    expect(wh2.status).toBe(200);
-    expect((await wh2.json()).duplicate).toBe(true);
+      const wh2 = await webhookPost(
+        new Request("https://vigyantirtha.vercel.app/api/payment/webhook", {
+          method: "POST",
+          headers: {
+            "x-razorpay-signature": whSig,
+            "x-razorpay-event-id": "evt_unique_1",
+          },
+          body: webhookBody,
+        })
+      );
+      expect(wh2.status).toBe(200);
+      expect((await wh2.json()).duplicate).toBe(true);
+      expect(gformCalls.length).toBe(1);
+    } finally {
+      global.fetch = originalFetch;
+      delete process.env.GOOGLE_FORM_WEBHOOK_URL;
+      delete process.env.GOOGLE_FORM_WEBHOOK_SECRET;
+    }
   });
 
   it("preserves registration in DB even if Excel export fails", async () => {

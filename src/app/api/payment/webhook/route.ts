@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import crypto from "crypto";
 import { getRazorpayConfig } from "@/lib/env";
 import { syncMasterExcelWorkbook } from "@/lib/excel";
+import { syncRegistrationToGoogleForm } from "@/lib/google-form";
 import { verifyRazorpayWebhookSignature } from "@/lib/security";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 
@@ -228,6 +229,12 @@ export async function POST(request: Request) {
 
     if (targetRegistrationId) {
       await syncMasterExcelWorkbook(targetRegistrationId);
+      if (
+        parsedBody.event === "payment.captured" ||
+        parsedBody.event === "order.paid"
+      ) {
+        await syncRegistrationToGoogleForm(targetRegistrationId);
+      }
     }
 
     return NextResponse.json({ ok: true });

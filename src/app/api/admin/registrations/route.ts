@@ -33,6 +33,9 @@ export interface AdminRegistrationRecord {
   excel_sync_status: string;
   excel_last_error: string | null;
   excel_synced_at: string | null;
+  google_form_sync_status?: string;
+  google_form_last_error?: string | null;
+  google_form_synced_at?: string | null;
   created_at: string;
   students: {
     id: string;
@@ -108,6 +111,9 @@ export async function GET(request: Request) {
         excel_sync_status,
         excel_last_error,
         excel_synced_at,
+        google_form_sync_status,
+        google_form_last_error,
+        google_form_synced_at,
         created_at,
         students (
           id,
