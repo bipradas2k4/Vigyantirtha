@@ -413,10 +413,11 @@ export function CheckoutClient(props: CheckoutSummaryProps) {
                   <strong>{props.registrationCode}</strong>.
                 </p>
                 <p className="mt-2 text-sm text-[#14253D]/80">
-                  Bipra Das Sir will contact the parent/guardian on the
-                  registered mobile number to discuss schedule &amp; finalize
-                  the tuition fee. Once the fee is assigned by the academy,
-                  your payment button will automatically appear here.
+                  Indicative fee: <strong>₹1,500/month</strong> (3 classes per
+                  week &bull; Shantipur only &bull; Final fee negotiable).
+                  Bipra Das Sir will contact the parent/guardian to discuss and
+                  approve the final fee. Payment is permitted only after
+                  administrator approval.
                 </p>
               </div>
             </div>
@@ -434,9 +435,14 @@ export function CheckoutClient(props: CheckoutSummaryProps) {
             {/* Coupon Code Box (Online course) */}
             {props.learningMode === "online" && (
               <div className="rounded-2xl border border-[#7298B5]/35 bg-[#FFF8F0]/70 p-4">
-                <div className="mb-2 flex items-center gap-2 text-sm font-extrabold text-[#14253D]">
-                  <Tag className="h-4 w-4 text-[#6B9B72]" />
-                  <span>Have a Coupon Code?</span>
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm font-extrabold text-[#14253D]">
+                  <span className="flex items-center gap-2">
+                    <Tag className="h-4 w-4 text-[#6B9B72]" />
+                    <span>Promotional Coupon</span>
+                  </span>
+                  <span className="rounded-full bg-[#6B9B72]/15 px-2.5 py-0.5 text-[11px] font-extrabold text-[#2E5E35]">
+                    Code VT05 &bull; 5% OFF
+                  </span>
                 </div>
 
                 {couponCode ? (
@@ -492,10 +498,10 @@ export function CheckoutClient(props: CheckoutSummaryProps) {
             <div className="space-y-2.5 rounded-2xl border border-[#7298B5]/40 bg-white p-5">
               <div className="flex items-center justify-between text-sm font-semibold text-[#14253D]/80">
                 <span>
-                  Course Fee (
+                  Original Fee (
                   {props.learningMode === "online"
-                    ? "One-time Academic Session"
-                    : "Assigned Home Tuition Fee"}
+                    ? "One-time • 1 Academic Session • 5 Days/Week"
+                    : "Approved Home Tuition Fee • 3 Classes/Week"}
                   )
                 </span>
                 <span className="font-bold text-[#14253D]">
@@ -505,7 +511,7 @@ export function CheckoutClient(props: CheckoutSummaryProps) {
 
               <div className="flex items-center justify-between text-sm font-semibold text-[#14253D]/80">
                 <span>
-                  Coupon Discount {couponCode ? `(${couponCode})` : ""}
+                  {couponCode ? `${couponCode} Discount (5%)` : "Coupon Discount"}
                 </span>
                 <span className="font-bold text-[#3B6B42]">
                   {discountPaise > 0

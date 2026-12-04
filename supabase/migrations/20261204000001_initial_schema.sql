@@ -181,6 +181,7 @@ CREATE INDEX IF NOT EXISTS idx_webhook_events_order ON public.razorpay_webhook_e
 CREATE OR REPLACE FUNCTION public.set_updated_at()
 RETURNS trigger
 LANGUAGE plpgsql
+SET search_path = public
 AS $$
 BEGIN
   NEW.updated_at = now();

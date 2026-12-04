@@ -1111,8 +1111,9 @@ export function AdminDashboardClient({
                       className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-bold text-[#14253D]"
                     />
                     <p className="mt-1 text-[11px] text-slate-500">
-                      Assigning a fee enables Razorpay payment on the
-                      student&apos;s checkout link.
+                      Indicative ~₹1,500/month &bull; 3 classes/week &bull;
+                      Shantipur only &bull; Negotiable. Saving a fee approves
+                      Razorpay payment on the student&apos;s checkout link.
                     </p>
                   </div>
                 )}

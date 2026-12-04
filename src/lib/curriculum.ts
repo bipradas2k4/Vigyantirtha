@@ -65,8 +65,14 @@ export const PREFERRED_DAYS_OPTIONS = [
 ] as const;
 
 export const ONLINE_COURSE_FEE_PAISE = 49900; // ₹499.00 one-time per academic session
+export const ONLINE_CLASSES_PER_WEEK = "5 days per week";
+export const ONLINE_VALIDITY = "One complete academic session";
 export const ONLINE_SERVICE_REGION = "Nadia District, West Bengal";
+export const UNIVERSAL_ONLINE_COUPON = "VT05";
+
 export const OFFLINE_SERVICE_REGION = "Shantipur, West Bengal";
+export const OFFLINE_CLASSES_PER_WEEK = "3 classes per week";
+export const OFFLINE_INDICATIVE_FEE_DISPLAY = "Indicative ₹1,500/month (Negotiable)";
 
 // Shantipur (Santipur) primary PIN code in Nadia, West Bengal
 export const SHANTIPUR_PIN_CODES = new Set(["741404"]);

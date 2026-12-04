@@ -700,4 +700,181 @@ describe("API Routes End-to-End Integration", () => {
     );
     expect(authedRegs.status).toBe(200);
   });
+
+  it("applies universal VT05 (₹474.05) across CBSE Class 5/6/10 and ICSE Class 5/6/9, rejects VT06-VT10, and blocks VT05 on offline tuition", async () => {
+    const { POST: registerPost } = await import("@/app/api/registrations/route");
+    const { POST: couponPost } = await import(
+      "@/app/api/checkout/apply-coupon/route"
+    );
+    const { POST: createOrderPost } = await import(
+      "@/app/api/payment/create-order/route"
+    );
+    const { buildSignedCheckoutCookieValue } = await import("@/lib/security");
+
+    const eligibleCases = [
+      {
+        board: "CBSE",
+        standard: "Class 5",
+        selectedSubjects: ["All subjects except Bengali"],
+      },
+      {
+        board: "CBSE",
+        standard: "Class 6",
+        selectedSubjects: ["Science", "Mathematics", "Basic Computer"],
+      },
+      {
+        board: "CBSE",
+        standard: "Class 10",
+        selectedSubjects: ["Science", "Mathematics"],
+      },
+      {
+        board: "ICSE",
+        standard: "Class 5",
+        selectedSubjects: ["All subjects except Bengali"],
+      },
+      {
+        board: "ICSE",
+        standard: "Class 6",
+        selectedSubjects: ["Science", "Basic Computer"],
+      },
+      {
+        board: "ICSE",
+        standard: "Class 9",
+        selectedSubjects: ["Mathematics", "Science"],
+      },
+    ];
+
+    for (const testCase of eligibleCases) {
+      const regRes = await registerPost(
+        makeReq("https://vigyantirtha.vercel.app/api/registrations", "POST", {
+          studentName: `Student ${testCase.board} ${testCase.standard}`,
+          gender: "Female",
+          studentPhone: "9876543210",
+          parentName: "Guardian Name",
+          parentPhone: "9830011223",
+          schoolName: "Nadia Academy",
+          board: testCase.board,
+          standard: testCase.standard,
+          selectedSubjects: testCase.selectedSubjects,
+          learningMode: "online",
+          city: "Krishnanagar",
+          preferredTiming: "Evening (5:00 PM - 7:00 PM)",
+          preferredDays: ["Mon - Wed - Fri"],
+          parentConsent: true,
+          termsAccepted: true,
+        })
+      );
+      expect(regRes.status).toBe(201);
+      const { registrationCode } = (await regRes.json()) as {
+        registrationCode: string;
+      };
+      currentCookieVal = buildSignedCheckoutCookieValue(registrationCode);
+
+      // Rejected deprecated codes VT06..VT10
+      for (const oldCode of ["VT06", "VT07", "VT08", "VT09", "VT10"]) {
+        const rejectedOld = await couponPost(
+          makeReq(
+            "https://vigyantirtha.vercel.app/api/checkout/apply-coupon",
+            "POST",
+            { registrationCode, couponCode: oldCode }
+          )
+        );
+        expect(rejectedOld.status).toBe(400);
+      }
+
+      // Universal VT05 yields 5% off ₹499.00 = ₹474.05 (47405 paise)
+      const okCoupon = await couponPost(
+        makeReq(
+          "https://vigyantirtha.vercel.app/api/checkout/apply-coupon",
+          "POST",
+          { registrationCode, couponCode: "VT05" }
+        )
+      );
+      expect(okCoupon.status).toBe(200);
+      const couponJson = (await okCoupon.json()) as {
+        courseFeePaise: number;
+        discountPaise: number;
+        finalAmountPaise: number;
+      };
+      expect(couponJson.courseFeePaise).toBe(49900);
+      expect(couponJson.discountPaise).toBe(2495);
+      expect(couponJson.finalAmountPaise).toBe(47405);
+
+      const orderRes = await createOrderPost(
+        makeReq(
+          "https://vigyantirtha.vercel.app/api/payment/create-order",
+          "POST",
+          { registrationCode }
+        )
+      );
+      expect(orderRes.status).toBe(200);
+      const orderJson = (await orderRes.json()) as { amountPaise: number };
+      expect(orderJson.amountPaise).toBe(47405);
+    }
+
+    // ICSE Class 10 must remain rejected
+    const icse10Res = await registerPost(
+      makeReq("https://vigyantirtha.vercel.app/api/registrations", "POST", {
+        studentName: "Blocked ICSE 10",
+        gender: "Male",
+        studentPhone: "9876543210",
+        parentName: "Guardian Name",
+        parentPhone: "9830011223",
+        schoolName: "Nadia Academy",
+        board: "ICSE",
+        standard: "Class 10",
+        selectedSubjects: ["Science"],
+        learningMode: "online",
+        city: "Krishnanagar",
+        preferredTiming: "Evening (5:00 PM - 7:00 PM)",
+        preferredDays: ["Mon - Wed - Fri"],
+        parentConsent: true,
+        termsAccepted: true,
+      })
+    );
+    expect(icse10Res.status).toBe(400);
+
+    // Offline Shantipur home tuition must NOT accept VT05 even after fee is assigned
+    const offlineRegRes = await registerPost(
+      makeReq("https://vigyantirtha.vercel.app/api/registrations", "POST", {
+        studentName: "Offline Shantipur Student",
+        gender: "Male",
+        studentPhone: "9876543210",
+        parentName: "Parent Shantipur",
+        parentPhone: "9830011223",
+        schoolName: "Santipur Municipal High School",
+        board: "CBSE",
+        standard: "Class 8",
+        selectedSubjects: ["Science", "Mathematics"],
+        learningMode: "offline",
+        locality: "Babla",
+        address: "18 Station Para, Shantipur",
+        pinCode: "741404",
+        preferredTiming: "Morning (9:00 AM - 11:00 AM)",
+        preferredDays: ["Tue - Thu - Sat"],
+        parentConsent: true,
+        termsAccepted: true,
+      })
+    );
+    expect(offlineRegRes.status).toBe(201);
+    const { registrationCode: offlineCode } = (await offlineRegRes.json()) as {
+      registrationCode: string;
+    };
+    currentCookieVal = buildSignedCheckoutCookieValue(offlineCode);
+    // Simulate admin approving offline fee ₹1500
+    const offlineRow = db.registrations.find(
+      (r) => r.registration_code === offlineCode
+    )!;
+    offlineRow.course_fee_paise = 150000;
+    offlineRow.final_amount_paise = 150000;
+
+    const offlineCouponRes = await couponPost(
+      makeReq(
+        "https://vigyantirtha.vercel.app/api/checkout/apply-coupon",
+        "POST",
+        { registrationCode: offlineCode, couponCode: "VT05" }
+      )
+    );
+    expect(offlineCouponRes.status).toBe(400);
+  });
 });

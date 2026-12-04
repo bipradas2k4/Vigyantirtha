@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { UNIVERSAL_ONLINE_COUPON } from "@/lib/curriculum";
 import { syncMasterExcelWorkbook } from "@/lib/excel";
 import {
   hasAuthorizedCheckoutAccess,
@@ -57,6 +58,16 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { ok: false, error: "Unauthorized checkout session." },
       { status: 403 }
+    );
+  }
+
+  if (couponCode.trim().toUpperCase() !== UNIVERSAL_ONLINE_COUPON) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "Invalid coupon code. Only VT05 (5% OFF) is valid for online classes.",
+      },
+      { status: 400 }
     );
   }
 

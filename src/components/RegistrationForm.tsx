@@ -28,8 +28,12 @@ import {
   GENDERS,
   getAllowedStandards,
   getAvailableSubjects,
+  OFFLINE_CLASSES_PER_WEEK,
+  OFFLINE_INDICATIVE_FEE_DISPLAY,
   OFFLINE_SERVICE_REGION,
+  ONLINE_CLASSES_PER_WEEK,
   ONLINE_SERVICE_REGION,
+  ONLINE_VALIDITY,
   PREFERRED_DAYS_OPTIONS,
   PREFERRED_TIMINGS,
   type Board,
@@ -704,10 +708,11 @@ export function RegistrationForm({
                   </span>
                 </div>
                 <p className="mt-1.5 text-xs font-semibold text-[#14253D]/75">
-                  Service Area: {ONLINE_SERVICE_REGION}
+                  Service Area: {ONLINE_SERVICE_REGION} &bull;{" "}
+                  {ONLINE_CLASSES_PER_WEEK}
                 </p>
                 <p className="mt-1 text-xs text-[#14253D]/65">
-                  One-time payment for one complete academic session.
+                  One-time payment for {ONLINE_VALIDITY.toLowerCase()}.
                 </p>
               </button>
 
@@ -722,20 +727,21 @@ export function RegistrationForm({
                     : "border-[#7298B5]/40 bg-[#FFFDF9] hover:border-[#7298B5]"
                 }`}
               >
-                <div className="flex w-full items-center justify-between">
+                <div className="flex w-full items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 font-heading text-base font-extrabold text-[#14253D]">
                     <Home className="h-5 w-5 text-[#7298B5]" />
                     OFFLINE HOME TUITION
                   </span>
-                  <span className="rounded-full bg-[#F3CB68]/45 px-2.5 py-0.5 text-xs font-extrabold text-[#14253D]">
-                    Discussable Fee
+                  <span className="rounded-full bg-[#F3CB68]/45 px-2.5 py-0.5 text-[11px] font-extrabold text-[#14253D]">
+                    ~₹1,500/mo (Negotiable)
                   </span>
                 </div>
                 <p className="mt-1.5 text-xs font-semibold text-[#14253D]/75">
-                  Exclusive to {OFFLINE_SERVICE_REGION} only
+                  {OFFLINE_SERVICE_REGION} only &bull; {OFFLINE_CLASSES_PER_WEEK}
                 </p>
                 <p className="mt-1 text-xs text-[#14253D]/65">
-                  Fee finalized after discussion with parent/guardian.
+                  {OFFLINE_INDICATIVE_FEE_DISPLAY}. Payment enabled only after
+                  administrator approval.
                 </p>
               </button>
             </div>
