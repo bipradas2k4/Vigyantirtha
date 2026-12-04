@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-heading), var(--font-sans), ui-sans-serif, sans-serif;
+  --font-bengali: var(--font-bengali), var(--font-sans), sans-serif;
+  --color-cream: #FFF8F0;
+  --color-navy: #14253D;
+  --color-border-blue: #7298B5;
+  --color-secondary-blue: #7198B5;
+  --color-pastel-pink: #F4B4A6;
+  --color-warm-yellow: #F3CB68;
+  --color-soft-green: #6B9B72;
+}
+
+body {
+  background-color: #FFF8F0;
+  color: #14253D;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-heading {
+  font-family: var(--font-heading), var(--font-sans), system-ui, sans-serif;
+}
+
+.font-bengali {
+  font-family: var(--font-bengali), var(--font-sans), sans-serif;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
