@@ -44,6 +44,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     unoptimized: false,
+    qualities: [75, 95],
   },
   async headers() {
     return [
