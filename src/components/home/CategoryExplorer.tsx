@@ -16,6 +16,7 @@ type ExplorerTab =
   | "All"
   | "CBSE Board"
   | "ICSE Board"
+  | "WBBSE Board"
   | "Mathematics"
   | "Science"
   | "Computer / IT";
@@ -24,6 +25,7 @@ const TABS: ExplorerTab[] = [
   "All",
   "CBSE Board",
   "ICSE Board",
+  "WBBSE Board",
   "Mathematics",
   "Science",
   "Computer / IT",
@@ -62,14 +64,34 @@ const CATEGORY_CARDS: CategoryCardItem[] = [
     groups: ["All", "ICSE Board", "Mathematics", "Computer / IT"],
   },
   {
+    title: "WBBSE Madhyamik (10)",
+    subtitle: "Physical Science, Life Science & Maths Mock Packs",
+    tags: ["WBBSE", "Class 10"],
+    href: "/store?board=WBBSE&class=10",
+    icon: FlaskConical,
+    iconBg: "bg-[#FEF2F2]",
+    iconColor: "text-[#E31E24]",
+    groups: ["All", "WBBSE Board", "Science", "Mathematics"],
+  },
+  {
+    title: "WBBSE Class 8 & 9",
+    subtitle: "Poribesh O Vigyan, Gonit Prova & Computer",
+    tags: ["WBBSE", "Bilingual"],
+    href: "/store?board=WBBSE",
+    icon: BookOpen,
+    iconBg: "bg-[#F0FDF4]",
+    iconColor: "text-[#16A34A]",
+    groups: ["All", "WBBSE Board", "Science", "Mathematics", "Computer / IT"],
+  },
+  {
     title: "Class 9 Foundation",
     subtitle: "Physics, Chemistry, Biology & Maths Prep",
-    tags: ["CBSE & ICSE", "Class 9"],
+    tags: ["All Boards", "Class 9"],
     href: "/store?class=9",
     icon: Layers,
     iconBg: "bg-[#F0FDF4]",
     iconColor: "text-[#16A34A]",
-    groups: ["All", "CBSE Board", "ICSE Board", "Science", "Mathematics"],
+    groups: ["All", "CBSE Board", "ICSE Board", "WBBSE Board", "Science", "Mathematics"],
   },
   {
     title: "Mathematics Mastery",

@@ -18,6 +18,7 @@ const QUICK_CHIPS = [
   "Class 10 Maths",
   "Class 10 Science",
   "ICSE Class 9",
+  "WBBSE Class 10",
   "CBSE Class 8",
   "Computer / IT",
 ];
@@ -132,14 +133,14 @@ export function HeroSection() {
                 ))}
               </div>
               <span className="text-[13px] font-semibold text-[#8A6116]">
-                500+ CBSE &amp; ICSE Students Trust Us
+                500+ CBSE, ICSE &amp; WBBSE Students Trust Us
               </span>
             </div>
 
             {/* Bold Editorial Headline */}
             <h1 className="mb-7 text-[32px] font-bold leading-[1.16] tracking-[-0.02em] text-[#111827] sm:text-[36px] lg:text-[44px]">
               Nadia&apos;s <span className="text-[#E31E24]">Most Trusted</span>{" "}
-              Platform for CBSE &amp; ICSE eBooks &amp; Test Papers
+              Platform for CBSE, ICSE &amp; WBBSE eBooks &amp; Test Papers
             </h1>
 
             {/* Floating Pill Search Bar */}

@@ -1,5 +1,5 @@
 export type ProductType = "ebook" | "test-paper" | "combo";
-export type BoardType = "CBSE" | "ICSE";
+export type BoardType = "CBSE" | "ICSE" | "WBBSE";
 export type ClassLevel = 5 | 6 | 7 | 8 | 9 | 10;
 export type SubjectType = "Mathematics" | "Science" | "Computer / IT";
 export type MediumType = "English" | "Bilingual";
@@ -61,7 +61,7 @@ export const ACADEMY_ADDRESS =
   "Santipur, Nadia District, West Bengal – 741404, India";
 
 export const CLASSES: ClassLevel[] = [10, 9, 8, 7, 6, 5];
-export const BOARDS: BoardType[] = ["CBSE", "ICSE"];
+export const BOARDS: BoardType[] = ["CBSE", "ICSE", "WBBSE"];
 export const SUBJECTS: SubjectType[] = [
   "Mathematics",
   "Science",
@@ -1364,6 +1364,306 @@ export const PRODUCTS: Product[] = [
       "Simple Number Loop Programs",
     ],
   },
+  {
+    id: "vt-17",
+    slug: "wbbse-class-10-madhyamik-science-test-papers",
+    title: "WBBSE Class 10 Madhyamik Physical & Life Science Test Papers & Solutions",
+    shortTitle: "WBBSE 10 Science Tests",
+    type: "test-paper",
+    typeLabel: "TEST PAPER",
+    board: "WBBSE",
+    classLevel: 10,
+    subject: "Science",
+    medium: "Bilingual",
+    price: 149,
+    mrp: 499,
+    discountPercent: 70,
+    bestseller: true,
+    isNew: true,
+    edition: "2026–27 Madhyamik Edition",
+    rating: 4.9,
+    studentsCount: "1,120+",
+    pagesCount: "215 Pages",
+    testPapersCount: 18,
+    ebooksCount: 0,
+    delivery: "Instant PDF",
+    description:
+      "Targeted Madhyamik Class 10 Physical Science & Life Science chapter-wise tests and full-length 90-mark mock papers with step-by-step bilingual solutions.",
+    coverTheme: {
+      from: "#991B1B",
+      via: "#DC2626",
+      to: "#111827",
+      accent: "#FEF2F2",
+      badgeBg: "#E31E24",
+    },
+    includedItems: [
+      "12 Chapter-Wise Physical & Life Science Tests",
+      "6 Full-Length 90-Mark Madhyamik Mock Papers",
+      "Important Diagrams & Ray Diagram Checklist",
+      "Stepwise Answer Keys (English + Bengali Hints)",
+    ],
+    highlights: [
+      "Strictly aligned with latest WBBSE Madhyamik blueprint",
+      "Covers Gas Laws, Light, Electricity, Organic Chemistry & Genetics",
+      "High-scoring short & analytical question sets",
+      "Printable crisp A4 PDF format",
+    ],
+    chapters: [
+      {
+        number: "01",
+        title: "Physical Science Core Chapters",
+        topics: "Behaviour of Gases, Light, Current Electricity, Periodic Table",
+        testsCount: 6,
+      },
+      {
+        number: "02",
+        title: "Life Science Core Chapters",
+        topics: "Control & Coordination, Heredity, Evolution & Environment",
+        testsCount: 6,
+      },
+      {
+        number: "03",
+        title: "Full Madhyamik Mock Papers",
+        topics: "Complete 90-mark written exam sets with solutions",
+        testsCount: 6,
+      },
+    ],
+    faqs: [
+      {
+        question: "Does this cover both Physical Science and Life Science?",
+        answer:
+          "Yes, both WBBSE Class 10 Physical Science and Life Science chapters and mock papers are included in this single ₹149 pack.",
+      },
+    ],
+    samplePreviewTopics: [
+      "Light Numericals Solved Set",
+      "Heredity & Mendel Cross Chart",
+      "90-Mark Madhyamik Sample Paper 1",
+    ],
+  },
+  {
+    id: "vt-18",
+    slug: "wbbse-class-10-madhyamik-mathematics-ebook-notes",
+    title: "WBBSE Class 10 Madhyamik Mathematics Master eBook & Theorem Notes",
+    shortTitle: "WBBSE 10 Maths eBook",
+    type: "ebook",
+    typeLabel: "EBOOK",
+    board: "WBBSE",
+    classLevel: 10,
+    subject: "Mathematics",
+    medium: "Bilingual",
+    price: 149,
+    mrp: 499,
+    discountPercent: 70,
+    bestseller: true,
+    isNew: true,
+    edition: "2026–27 Madhyamik Edition",
+    rating: 4.9,
+    studentsCount: "940+",
+    pagesCount: "230 Pages",
+    testPapersCount: 5,
+    ebooksCount: 1,
+    delivery: "Instant PDF",
+    description:
+      "Complete WBBSE Class 10 Maths revision eBook covering Arithmetic, Quadratic Equations, Geometry Theorems, Trigonometry, Mensuration & Statistics with clear Bengali tips.",
+    coverTheme: {
+      from: "#0F172A",
+      via: "#1E293B",
+      to: "#111827",
+      accent: "#F1F5F9",
+      badgeBg: "#F97316",
+    },
+    includedItems: [
+      "1 Complete Madhyamik Maths eBook (230 Pages)",
+      "All Important Geometry Theorems & Proofs",
+      "5 Bonus Madhyamik Mock Test Papers",
+    ],
+    highlights: [
+      "Includes Simple & Compound Interest and Partnership word problems",
+      "Dedicated theorem proof templates for full marks in geometry",
+      "Bilingual concept hints for quick understanding",
+    ],
+    chapters: [
+      {
+        number: "01",
+        title: "Arithmetic & Algebra",
+        topics: "Interest, Partnership, Quadratic Equations, Surds & Variation",
+        testsCount: 2,
+      },
+      {
+        number: "02",
+        title: "Geometry Theorems",
+        topics: "Circle Theorems, Similarity, Tangents & Constructions",
+        testsCount: 1,
+      },
+      {
+        number: "03",
+        title: "Trigonometry & Mensuration",
+        topics: "Identities, Heights & Distances, Cylinder, Cone & Sphere",
+        testsCount: 2,
+      },
+    ],
+    faqs: [
+      {
+        question: "Are all important Madhyamik geometry theorems included?",
+        answer:
+          "Yes, every high-probability WBBSE Class 10 geometry theorem is presented with clean diagrams and step-by-step proofs.",
+      },
+    ],
+    samplePreviewTopics: [
+      "Circle Theorem Proof Guide",
+      "Heights & Distances Solved Problems",
+      "Mensuration Formula Sheet",
+    ],
+  },
+  {
+    id: "vt-19",
+    slug: "wbbse-class-9-science-maths-foundation-ebook",
+    title: "WBBSE Class 9 Science & Mathematics Foundation eBook + Practice Sets",
+    shortTitle: "WBBSE 9 Sci + Maths",
+    type: "combo",
+    typeLabel: "COMBO PACK",
+    board: "WBBSE",
+    classLevel: 9,
+    subject: "Science",
+    medium: "Bilingual",
+    price: 149,
+    mrp: 499,
+    discountPercent: 70,
+    isNew: true,
+    edition: "2026–27 WBBSE Edition",
+    rating: 4.8,
+    studentsCount: "680+",
+    pagesCount: "195 Pages",
+    testPapersCount: 10,
+    ebooksCount: 1,
+    delivery: "Instant PDF",
+    description:
+      "Build a strong base before Madhyamik Class 10 with WBBSE Class 9 Physical Science, Life Science & Maths notes paired with 10 unit test papers.",
+    coverTheme: {
+      from: "#14532D",
+      via: "#166534",
+      to: "#111827",
+      accent: "#F0FDF4",
+      badgeBg: "#16A34A",
+    },
+    includedItems: [
+      "1 Combined Science & Maths Revision eBook",
+      "10 Chapter-Wise Practice Test Papers",
+      "Stepwise Solutions & Formula Reference",
+    ],
+    highlights: [
+      "Covers Measurement, Force & Motion, Atomic Structure & Mole Concept",
+      "Includes Real Numbers, Linear Equations, Triangles & Area Theorems",
+      "Simple English notes with easy Bengali explanations",
+    ],
+    chapters: [
+      {
+        number: "01",
+        title: "Physical Science & Chemistry",
+        topics: "Motion, Work & Energy, Sound, Atomic Structure & Solutions",
+        testsCount: 4,
+      },
+      {
+        number: "02",
+        title: "Life Science Basics",
+        topics: "Diversity, Cell & Tissues, Photosynthesis & Respiration",
+        testsCount: 2,
+      },
+      {
+        number: "03",
+        title: "Mathematics Core",
+        topics: "Polynomials, Factorization, Parallelograms & Statistics",
+        testsCount: 4,
+      },
+    ],
+    faqs: [
+      {
+        question: "Is it useful for all three summative evaluations?",
+        answer:
+          "Yes, the chapters and unit tests map neatly to WBBSE 1st, 2nd, and 3rd Summative school evaluations.",
+      },
+    ],
+    samplePreviewTopics: [
+      "Mole Concept Numericals",
+      "Laws of Motion Practice Sheet",
+      "Factorization Quick Revision",
+    ],
+  },
+  {
+    id: "vt-20",
+    slug: "wbbse-class-8-maths-science-computer-combo",
+    title: "WBBSE Class 8 Maths, Science & Computer Starter Combo Pack",
+    shortTitle: "WBBSE 8 All-in-One Combo",
+    type: "combo",
+    typeLabel: "COMBO PACK",
+    board: "WBBSE",
+    classLevel: 8,
+    subject: "Computer / IT",
+    medium: "Bilingual",
+    price: 149,
+    mrp: 499,
+    discountPercent: 70,
+    isNew: true,
+    edition: "2026–27 WBBSE Edition",
+    rating: 4.8,
+    studentsCount: "510+",
+    pagesCount: "160 Pages",
+    testPapersCount: 8,
+    ebooksCount: 1,
+    delivery: "Instant PDF",
+    description:
+      "Clear, student-friendly West Bengal Board Class 8 notes for Poribesh O Vigyan, Gonit Prova, and Basic Computer fundamentals at a flat ₹149.",
+    coverTheme: {
+      from: "#1E293B",
+      via: "#334155",
+      to: "#0F172A",
+      accent: "#F8FAFC",
+      badgeBg: "#E31E24",
+    },
+    includedItems: [
+      "1 Complete Class 8 Concept Revision eBook",
+      "8 Term-Wise Practice Test Papers",
+      "Answer Keys & Basic Computer Guide",
+    ],
+    highlights: [
+      "Aligned with WBBSE Class 8 summative exam pattern",
+      "Easy Bengali concept hints alongside clean English formatting",
+      "Ready to read on mobile or print in A4 size",
+    ],
+    chapters: [
+      {
+        number: "01",
+        title: "Gonit Prova Essentials",
+        topics: "Rational Numbers, Percentage, Algebraic Identities & Geometry",
+        testsCount: 3,
+      },
+      {
+        number: "02",
+        title: "Poribesh O Vigyan",
+        topics: "Force, Pressure, Heat, Light, Chemical Reactions & Cell",
+        testsCount: 3,
+      },
+      {
+        number: "03",
+        title: "Basic Computer Skills",
+        topics: "Operating Systems, Office Tools & Safe Internet Basics",
+        testsCount: 2,
+      },
+    ],
+    faqs: [
+      {
+        question: "Are the notes aligned with West Bengal Board textbooks?",
+        answer:
+          "Yes, every chapter follows the latest WBBSE Class 8 syllabus and summative evaluation structure.",
+      },
+    ],
+    samplePreviewTopics: [
+      "Algebraic Identities Summary",
+      "Force & Pressure Worksheet",
+      "Summative Practice Set 1",
+    ],
+  },
 ];
 
 export const HERO_BANNERS = [
@@ -1411,11 +1711,11 @@ export const FAQ_GROUPS: Record<FaqTabKey, { q: string; a: string }[]> = {
   General: [
     {
       q: "Why are all eBooks and Test Papers priced at a flat ₹149?",
-      a: "Vigyan Tirtha Science Academy aims to make quality CBSE & ICSE study material affordable for every student and parent. By offering digital PDFs directly without printing or shipping costs, we keep every pack at a transparent flat price of ₹149.",
+      a: "Vigyan Tirtha Science Academy aims to make quality CBSE, ICSE, and WBBSE study material affordable for every student and parent. By offering digital PDFs directly without printing or shipping costs, we keep every pack at a transparent flat price of ₹149.",
     },
     {
       q: "Which boards and classes are covered?",
-      a: "We cover both CBSE and ICSE boards for Classes 5 to 10 across Mathematics, Science (Physics, Chemistry, Biology), and Computer / IT.",
+      a: "We cover CBSE, ICSE, and WBBSE (West Bengal Board) for Classes 5 to 10 across Mathematics, Science (Physics, Chemistry, Biology / Physical & Life Science), and Computer / IT.",
     },
     {
       q: "How do I buy a product?",

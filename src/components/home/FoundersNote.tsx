@@ -22,7 +22,7 @@ export function FoundersNote() {
                 Offline Classes in Santipur &amp; Live Online Classes Across Nadia
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
-                Along with our Flat ₹149 digital library, Vigyan Tirtha Science Academy offers personalized Mathematics, Science &amp; Computer coaching for CBSE and ICSE students (Classes 5–10).
+                Along with our Flat ₹149 digital library, Vigyan Tirtha Science Academy offers personalized Mathematics, Science &amp; Computer coaching for CBSE, ICSE, and WBBSE (West Bengal Board) students (Classes 5–10).
               </p>
 
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">

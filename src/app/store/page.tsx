@@ -9,9 +9,9 @@ import type {
 } from "@/data/products";
 
 export const metadata: Metadata = {
-  title: "Flat ₹149 Store | CBSE & ICSE eBooks & Test Papers | Vigyan Tirtha",
+  title: "Flat ₹149 Store | CBSE, ICSE & WBBSE eBooks & Test Papers | Vigyan Tirtha",
   description:
-    "Browse all Vigyan Tirtha CBSE & ICSE Class 5–10 Mathematics, Science, and Computer/IT eBooks, Test Papers, and Combo Packs at a flat ₹149.",
+    "Browse all Vigyan Tirtha CBSE, ICSE & WBBSE (West Bengal Board) Class 5–10 Mathematics, Science, and Computer/IT eBooks, Test Papers, and Combo Packs at a flat ₹149.",
 };
 
 interface StorePageProps {
@@ -33,7 +33,8 @@ function parseType(value?: string): ProductType | undefined {
 
 function parseBoard(value?: string): BoardType | undefined {
   const upper = value?.toUpperCase();
-  if (upper === "CBSE" || upper === "ICSE") return upper;
+  if (upper === "CBSE" || upper === "ICSE" || upper === "WBBSE") return upper;
+  if (upper === "WB" || upper === "WEST-BENGAL") return "WBBSE";
   return undefined;
 }
 
@@ -65,7 +66,7 @@ export default async function StorePage({ searchParams }: StorePageProps) {
       <StoreCatalog
         key={key}
         title="Vigyan Tirtha ₹149 Digital Store"
-        subtitle="Explore CBSE & ICSE Class 5–10 eBooks, chapter-wise test papers, and combo packs with instant PDF access."
+        subtitle="Explore CBSE, ICSE & WBBSE (West Bengal Board) Class 5–10 eBooks, chapter-wise test papers, and combo packs with instant PDF access."
         breadcrumbLabel="Store"
         initialType={initialType}
         initialBoard={initialBoard}

@@ -24,14 +24,17 @@ const hindSiliguri = Hind_Siliguri({
 });
 
 export const metadata: Metadata = {
-  title: "Vigyan Tirtha | CBSE & ICSE eBooks & Test Papers at Flat ₹149",
+  title: "Vigyan Tirtha | CBSE, ICSE & WBBSE eBooks & Test Papers at Flat ₹149",
   description:
-    "Vigyan Tirtha Science Academy — Master Mathematics, Science (Physics, Chemistry, Biology) & Computer/IT for Classes 5 to 10 (CBSE & ICSE) with instant PDF eBooks and Test Papers at a flat ₹149.",
+    "Vigyan Tirtha Science Academy — Master Mathematics, Science (Physics, Chemistry, Biology) & Computer/IT for Classes 5 to 10 (CBSE, ICSE & WBBSE West Bengal Board) with instant PDF eBooks and Test Papers at a flat ₹149.",
   keywords: [
     "Vigyan Tirtha",
     "Vigyan Tirtha Science Academy",
     "CBSE eBooks",
     "ICSE eBooks",
+    "WBBSE eBooks",
+    "West Bengal Board notes",
+    "Madhyamik test papers",
     "Class 10 Test Papers",
     "Santipur Nadia coaching",
     "Science Maths eBooks 149",

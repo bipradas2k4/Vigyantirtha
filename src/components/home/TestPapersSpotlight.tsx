@@ -11,7 +11,7 @@ const HIGHLIGHTS = [
   {
     icon: FileText,
     title: "Full-Length Board Papers",
-    desc: "80-mark CBSE & ICSE exam format papers",
+    desc: "80/90-mark CBSE, ICSE & WBBSE papers",
   },
   {
     icon: FileCheck2,

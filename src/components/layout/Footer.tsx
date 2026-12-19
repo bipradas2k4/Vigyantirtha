@@ -35,7 +35,7 @@ export function Footer() {
               </div>
             </Link>
             <p className="text-sm leading-relaxed text-gray-400">
-              Dedicated CBSE &amp; ICSE coaching and instant digital study materials for Classes 5 to 10 in Mathematics, Science &amp; Computer / IT — all eBooks &amp; Test Papers at a flat ₹149.
+              Dedicated CBSE, ICSE &amp; WBBSE (West Bengal Board) coaching and instant digital study materials for Classes 5 to 10 in Mathematics, Science &amp; Computer / IT — all eBooks &amp; Test Papers at a flat ₹149.
             </p>
             <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-semibold text-[#4ADE80]">
               <ShieldCheck className="h-3.5 w-3.5" />
@@ -57,6 +57,11 @@ export function Footer() {
               <li>
                 <Link href="/store?board=ICSE&type=ebook" className="transition hover:text-white">
                   ICSE eBooks
+                </Link>
+              </li>
+              <li>
+                <Link href="/store?board=WBBSE" className="transition hover:text-white">
+                  WBBSE (WB Board) Packs
                 </Link>
               </li>
               <li>

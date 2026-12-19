@@ -13,7 +13,7 @@ const STATS = [
   },
   {
     icon: BookOpenCheck,
-    value: "CBSE & ICSE Boards",
+    value: "CBSE, ICSE & WBBSE",
     label: "Updated 2026–27 Pattern",
   },
   {

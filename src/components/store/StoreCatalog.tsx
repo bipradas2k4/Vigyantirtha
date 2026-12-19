@@ -221,6 +221,15 @@ export function StoreCatalog({
                       })),
                   },
                   {
+                    label: "WBBSE",
+                    active: filters.boards.includes("WBBSE"),
+                    onClick: () =>
+                      setFilters((prev) => ({
+                        ...prev,
+                        boards: toggleValue(prev.boards, "WBBSE"),
+                      })),
+                  },
+                  {
                     label: "Class 10",
                     active: filters.classes.includes(10),
                     onClick: () =>
