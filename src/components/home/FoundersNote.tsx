@@ -6,8 +6,8 @@ import { ENQUIRY_PHONE, ENQUIRY_PHONE_DISPLAY } from "@/data/products";
 export function FoundersNote() {
   return (
     <section
-      id="classes-banner"
-      className="border-t border-[#E5E7EB] bg-white py-12 sm:py-16"
+      id="offline-classes"
+      className="scroll-mt-20 border-t border-[#E5E7EB] bg-white py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">

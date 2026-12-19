@@ -1,18 +1,15 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  BookOpen,
   ChevronDown,
+  FileText,
   Menu,
   Phone,
   Search,
-  User,
   X,
-  ArrowRight,
-  BookOpen,
-  FileText,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -22,20 +19,22 @@ import {
   PRODUCTS,
 } from "@/data/products";
 
+type DropdownKey = "cbse" | "icse" | "ebooks" | "tests" | null;
+
 export function Navbar() {
   const router = useRouter();
+  const [activeDropdown, setActiveDropdown] = useState<DropdownKey>(null);
+  const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [classesOpen, setClassesOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [loginModalOpen, setLoginModalOpen] = useState(false);
 
-  const searchRef = useRef<HTMLDivElement>(null);
-  const classesRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   const liveResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return PRODUCTS.slice(0, 4);
+    if (!q) return PRODUCTS.slice(0, 5);
     return PRODUCTS.filter(
       (p) =>
         p.title.toLowerCase().includes(q) ||
@@ -43,104 +42,89 @@ export function Navbar() {
         p.subject.toLowerCase().includes(q) ||
         `class ${p.classLevel}`.includes(q) ||
         p.typeLabel.toLowerCase().includes(q)
-    ).slice(0, 5);
+    ).slice(0, 6);
   }, [searchQuery]);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
-        setSearchOpen(false);
-      }
-      if (classesRef.current && !classesRef.current.contains(event.target as Node)) {
-        setClassesOpen(false);
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setActiveDropdown(null);
       }
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  useEffect(() => {
+    if (searchModalOpen) {
+      setTimeout(() => searchInputRef.current?.focus(), 50);
+    }
+  }, [searchModalOpen]);
+
   function handleSearchSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setSearchOpen(false);
+    setSearchModalOpen(false);
     const trimmed = searchQuery.trim();
     router.push(trimmed ? `/store?q=${encodeURIComponent(trimmed)}` : "/store");
   }
 
+  function toggleDropdown(key: DropdownKey) {
+    setActiveDropdown((prev) => (prev === key ? null : key));
+  }
+
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#E5E7EB] bg-white">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:gap-5">
-          {/* Brand Logo */}
-          <Link href="/" className="flex shrink-0 items-center gap-2.5">
-            <div className="relative h-9 w-9 overflow-hidden rounded-lg border border-[#E5E7EB] bg-white shadow-xs">
-              <Image
-                src="/images/logo.png"
-                alt="Vigyan Tirtha Logo"
-                fill
-                className="object-contain p-0.5"
-                sizes="36px"
-              />
-            </div>
-            <div className="flex flex-col leading-none">
-              <div className="flex items-center gap-1.5">
-                <span className="font-heading text-lg font-extrabold tracking-tight text-[#111827] sm:text-xl">
-                  Vigyan <span className="text-[#E31E24]">Tirtha</span>
-                </span>
-                <span className="hidden rounded bg-[#FEF2F2] px-1.5 py-0.5 text-[10px] font-extrabold text-[#E31E24] sm:inline-block">
-                  ₹149
-                </span>
-              </div>
-              <span className="text-[10px] font-semibold tracking-wide text-[#4B5563]">
-                Science Academy
-              </span>
-            </div>
+      <header className="sticky top-0 z-40 h-[72px] border-b border-[#F1F3F5] bg-white">
+        <div
+          ref={navRef}
+          className="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6"
+        >
+          {/* Left: Brand Logo (Adda247 Red Wordmark + Bordered Box) */}
+          <Link
+            href="/"
+            className="inline-flex shrink-0 items-center gap-1"
+            aria-label="Vigyan Tirtha Home"
+          >
+            <span className="font-heading text-[22px] font-extrabold tracking-tight text-[#E31E24] leading-none">
+              Vigyan
+            </span>
+            <span className="rounded-[4px] border-[1.5px] border-[#E31E24] px-1.5 py-[3px] font-heading text-[12px] font-extrabold uppercase tracking-[0.06em] text-[#E31E24] leading-none">
+              TIRTHA
+            </span>
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Center-Left: 4 Clean Dropdown Links */}
           <nav className="hidden items-center gap-1 lg:flex">
-            <Link
-              href="/ebooks"
-              className="rounded-lg px-3 py-2 text-sm font-semibold text-[#111827] transition hover:bg-[#F7F8FA] hover:text-[#E31E24]"
-            >
-              eBooks
-            </Link>
-            <Link
-              href="/test-papers"
-              className="rounded-lg px-3 py-2 text-sm font-semibold text-[#111827] transition hover:bg-[#F7F8FA] hover:text-[#E31E24]"
-            >
-              Test Papers
-            </Link>
-
-            {/* Classes 5-10 Dropdown */}
-            <div ref={classesRef} className="relative">
+            {/* CBSE Board */}
+            <div className="relative">
               <button
                 type="button"
-                onClick={() => setClassesOpen((prev) => !prev)}
-                className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-[#111827] transition hover:bg-[#F7F8FA] hover:text-[#E31E24]"
-                aria-expanded={classesOpen}
+                onClick={() => toggleDropdown("cbse")}
+                aria-expanded={activeDropdown === "cbse"}
+                className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-[14px] font-medium text-[#1F2937] transition-colors duration-150 hover:text-[#E31E24]"
               >
-                Classes 5–10
+                CBSE Board
                 <ChevronDown
-                  className={`h-4 w-4 transition-transform ${
-                    classesOpen ? "rotate-180 text-[#E31E24]" : "text-[#4B5563]"
+                  className={`h-3.5 w-3.5 text-[#6B7280] transition-transform duration-150 ${
+                    activeDropdown === "cbse" ? "rotate-180 text-[#E31E24]" : ""
                   }`}
+                  strokeWidth={1.75}
                 />
               </button>
-              {classesOpen && (
-                <div className="absolute left-0 top-full mt-2 w-60 rounded-xl border border-[#E5E7EB] bg-white p-2 shadow-lg animate-vt-slide-up">
-                  <p className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#6B7280]">
-                    Select Class (CBSE &amp; ICSE)
+              {activeDropdown === "cbse" && (
+                <div className="absolute left-0 top-full mt-2 w-56 rounded-lg border border-[#E5E7EB] bg-white p-2 shadow-sm">
+                  <p className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#6B7280]">
+                    CBSE Classes
                   </p>
                   <div className="grid grid-cols-2 gap-1">
                     {CLASSES.map((cls) => (
                       <Link
                         key={cls}
-                        href={`/store?class=${cls}`}
-                        onClick={() => setClassesOpen(false)}
-                        className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-semibold text-[#111827] transition hover:bg-[#FEF2F2] hover:text-[#E31E24]"
+                        href={`/store?board=CBSE&class=${cls}`}
+                        onClick={() => setActiveDropdown(null)}
+                        className="rounded-md px-2.5 py-1.5 text-[13px] font-medium text-[#1F2937] transition-colors hover:bg-[#FEF2F2] hover:text-[#E31E24]"
                       >
                         Class {cls}
-                        <ArrowRight className="h-3.5 w-3.5 opacity-50" />
                       </Link>
                     ))}
                   </div>
@@ -148,107 +132,166 @@ export function Navbar() {
               )}
             </div>
 
-            <Link
-              href="/store?type=combo"
-              className="rounded-lg px-3 py-2 text-sm font-semibold text-[#111827] transition hover:bg-[#F7F8FA] hover:text-[#E31E24]"
-            >
-              Combos
-            </Link>
-            <Link
-              href="/#classes-banner"
-              className="rounded-lg px-3 py-2 text-sm font-semibold text-[#111827] transition hover:bg-[#F7F8FA] hover:text-[#E31E24]"
-            >
-              Offline &amp; Online Classes
-            </Link>
-          </nav>
+            {/* ICSE Board */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => toggleDropdown("icse")}
+                aria-expanded={activeDropdown === "icse"}
+                className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-[14px] font-medium text-[#1F2937] transition-colors duration-150 hover:text-[#E31E24]"
+              >
+                ICSE Board
+                <ChevronDown
+                  className={`h-3.5 w-3.5 text-[#6B7280] transition-transform duration-150 ${
+                    activeDropdown === "icse" ? "rotate-180 text-[#E31E24]" : ""
+                  }`}
+                  strokeWidth={1.75}
+                />
+              </button>
+              {activeDropdown === "icse" && (
+                <div className="absolute left-0 top-full mt-2 w-56 rounded-lg border border-[#E5E7EB] bg-white p-2 shadow-sm">
+                  <p className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#6B7280]">
+                    ICSE Classes
+                  </p>
+                  <div className="grid grid-cols-2 gap-1">
+                    {CLASSES.map((cls) => (
+                      <Link
+                        key={cls}
+                        href={`/store?board=ICSE&class=${cls}`}
+                        onClick={() => setActiveDropdown(null)}
+                        className="rounded-md px-2.5 py-1.5 text-[13px] font-medium text-[#1F2937] transition-colors hover:bg-[#FEF2F2] hover:text-[#E31E24]"
+                      >
+                        Class {cls}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
 
-          {/* Desktop Search Bar */}
-          <div ref={searchRef} className="relative hidden max-w-sm flex-1 md:block">
-            <form onSubmit={handleSearchSubmit} className="relative">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
-              <input
-                type="text"
-                value={searchQuery}
-                onFocus={() => setSearchOpen(true)}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  setSearchOpen(true);
-                }}
-                placeholder="Search Class 10 Science, ICSE Maths..."
-                className="h-10 w-full rounded-full border border-[#E5E7EB] bg-[#F7F8FA] pl-10 pr-4 text-sm text-[#111827] placeholder:text-[#6B7280] transition focus:border-[#E31E24] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E31E24]/15"
-              />
-            </form>
-
-            {searchOpen && (
-              <div className="absolute left-0 right-0 top-full mt-2 overflow-hidden rounded-lg border border-[#E5E7EB] bg-white shadow-md">
-                <div className="flex items-center justify-between border-b border-[#E5E7EB] bg-[#F7F8FA] px-3.5 py-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#4B5563]">
-                    {searchQuery.trim() ? "Matching Packs" : "Popular ₹149 Packs"}
-                  </span>
+            {/* eBooks (₹149) */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => toggleDropdown("ebooks")}
+                aria-expanded={activeDropdown === "ebooks"}
+                className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-[14px] font-medium text-[#1F2937] transition-colors duration-150 hover:text-[#E31E24]"
+              >
+                eBooks (₹149)
+                <ChevronDown
+                  className={`h-3.5 w-3.5 text-[#6B7280] transition-transform duration-150 ${
+                    activeDropdown === "ebooks" ? "rotate-180 text-[#E31E24]" : ""
+                  }`}
+                  strokeWidth={1.75}
+                />
+              </button>
+              {activeDropdown === "ebooks" && (
+                <div className="absolute left-0 top-full mt-2 w-56 rounded-lg border border-[#E5E7EB] bg-white p-2 shadow-sm">
+                  <p className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#6B7280]">
+                    By Subject
+                  </p>
                   <Link
-                    href={searchQuery.trim() ? `/store?q=${encodeURIComponent(searchQuery.trim())}` : "/store"}
-                    onClick={() => setSearchOpen(false)}
-                    className="text-xs font-bold text-[#E31E24] hover:underline"
+                    href="/store?type=ebook&subject=Mathematics"
+                    onClick={() => setActiveDropdown(null)}
+                    className="block rounded-md px-2.5 py-1.5 text-[13px] font-medium text-[#1F2937] hover:bg-[#FEF2F2] hover:text-[#E31E24]"
                   >
-                    View all
+                    Mathematics eBooks
+                  </Link>
+                  <Link
+                    href="/store?type=ebook&subject=Science"
+                    onClick={() => setActiveDropdown(null)}
+                    className="block rounded-md px-2.5 py-1.5 text-[13px] font-medium text-[#1F2937] hover:bg-[#FEF2F2] hover:text-[#E31E24]"
+                  >
+                    Science eBooks
+                  </Link>
+                  <Link
+                    href="/store?type=ebook&subject=Computer+%2F+IT"
+                    onClick={() => setActiveDropdown(null)}
+                    className="block rounded-md px-2.5 py-1.5 text-[13px] font-medium text-[#1F2937] hover:bg-[#FEF2F2] hover:text-[#E31E24]"
+                  >
+                    Computer / IT eBooks
+                  </Link>
+                  <Link
+                    href="/ebooks"
+                    onClick={() => setActiveDropdown(null)}
+                    className="mt-1 block border-t border-[#F3F4F6] px-2.5 pt-2 pb-1 text-[12px] font-bold text-[#E31E24] hover:underline"
+                  >
+                    View All eBooks
                   </Link>
                 </div>
-                {liveResults.length === 0 ? (
-                  <p className="px-4 py-5 text-center text-sm text-[#6B7280]">
-                    No packs found for &ldquo;{searchQuery}&rdquo;
-                  </p>
-                ) : (
-                  <ul className="divide-y divide-[#F3F4F6]">
-                    {liveResults.map((item) => (
-                      <li key={item.id}>
-                        <Link
-                          href={`/product/${item.slug}`}
-                          onClick={() => setSearchOpen(false)}
-                          className="flex items-center gap-3 px-3.5 py-2.5 transition hover:bg-[#FEF2F2]/60"
-                        >
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FEF2F2] text-[#E31E24]">
-                            {item.type === "ebook" ? (
-                              <BookOpen className="h-4 w-4" />
-                            ) : (
-                              <FileText className="h-4 w-4" />
-                            )}
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <p className="truncate text-xs font-bold text-[#111827]">
-                              {item.title}
-                            </p>
-                            <p className="text-[11px] text-[#6B7280]">
-                              {item.board} • Class {item.classLevel} • {item.subject}
-                            </p>
-                          </div>
-                          <span className="shrink-0 text-xs font-extrabold text-[#111827] tabular-nums">
-                            ₹{item.price}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            )}
-          </div>
+              )}
+            </div>
 
-          {/* Right Actions */}
-          <div className="flex shrink-0 items-center gap-2">
-            <a
-              href={`tel:${ENQUIRY_PHONE}`}
-              className="hidden items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-1.5 text-xs font-bold text-[#111827] transition hover:border-[#E31E24] hover:text-[#E31E24] xl:inline-flex"
+            {/* Test Papers (₹149) */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => toggleDropdown("tests")}
+                aria-expanded={activeDropdown === "tests"}
+                className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-[14px] font-medium text-[#1F2937] transition-colors duration-150 hover:text-[#E31E24]"
+              >
+                Test Papers (₹149)
+                <ChevronDown
+                  className={`h-3.5 w-3.5 text-[#6B7280] transition-transform duration-150 ${
+                    activeDropdown === "tests" ? "rotate-180 text-[#E31E24]" : ""
+                  }`}
+                  strokeWidth={1.75}
+                />
+              </button>
+              {activeDropdown === "tests" && (
+                <div className="absolute left-0 top-full mt-2 w-60 rounded-lg border border-[#E5E7EB] bg-white p-2 shadow-sm">
+                  <p className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#6B7280]">
+                    Test Series
+                  </p>
+                  <Link
+                    href="/test-papers"
+                    onClick={() => setActiveDropdown(null)}
+                    className="block rounded-md px-2.5 py-1.5 text-[13px] font-medium text-[#1F2937] hover:bg-[#FEF2F2] hover:text-[#E31E24]"
+                  >
+                    Chapter-Wise Test Papers
+                  </Link>
+                  <Link
+                    href="/store?type=test-paper&class=10"
+                    onClick={() => setActiveDropdown(null)}
+                    className="block rounded-md px-2.5 py-1.5 text-[13px] font-medium text-[#1F2937] hover:bg-[#FEF2F2] hover:text-[#E31E24]"
+                  >
+                    Full Board Papers (Class 10)
+                  </Link>
+                  <Link
+                    href="/store?type=combo"
+                    onClick={() => setActiveDropdown(null)}
+                    className="block rounded-md px-2.5 py-1.5 text-[13px] font-medium text-[#1F2937] hover:bg-[#FEF2F2] hover:text-[#E31E24]"
+                  >
+                    eBook + Test Combo Packs
+                  </Link>
+                </div>
+              )}
+            </div>
+          </nav>
+
+          {/* Right Action Cluster */}
+          <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => setSearchModalOpen(true)}
+              aria-label="Search eBooks and Test Papers"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F3F4F6] text-[#111827] transition-colors duration-150 hover:bg-[#E5E7EB]"
             >
-              <Phone className="h-3.5 w-3.5 text-[#E31E24]" />
-              <span className="tabular-nums">{ENQUIRY_PHONE_DISPLAY}</span>
-            </a>
+              <Search className="h-[18px] w-[18px]" strokeWidth={1.75} />
+            </button>
+
+            <Link
+              href="/#offline-classes"
+              className="hidden rounded-full border border-[#E5E7EB] bg-white px-5 py-2.5 text-sm font-semibold text-[#111827] transition-colors duration-150 hover:border-[#D1D5DB] hover:bg-[#F9FAFB] sm:inline-flex"
+            >
+              Offline Centre
+            </Link>
 
             <button
               type="button"
               onClick={() => setLoginModalOpen(true)}
-              className="hidden items-center gap-1.5 rounded-lg border border-[#E31E24] bg-white px-3.5 py-2 text-xs font-bold text-[#E31E24] transition hover:bg-[#E31E24] hover:text-white sm:inline-flex"
+              className="hidden rounded-full bg-[#2B2D30] px-6 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#111827] sm:inline-flex"
             >
-              <User className="h-3.5 w-3.5" />
               Login
             </button>
 
@@ -256,92 +299,71 @@ export function Navbar() {
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label="Toggle menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E5E7EB] text-[#111827] transition hover:bg-[#F7F8FA] lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E5E7EB] text-[#111827] transition-colors hover:bg-[#F3F4F6] lg:hidden"
             >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileMenuOpen ? (
+                <X className="h-5 w-5" strokeWidth={1.75} />
+              ) : (
+                <Menu className="h-5 w-5" strokeWidth={1.75} />
+              )}
             </button>
           </div>
         </div>
 
-        {/* Mobile Search Bar */}
-        <div className="border-t border-[#F3F4F6] px-4 py-2 md:hidden">
-          <form onSubmit={handleSearchSubmit} className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Class 10 Science, ICSE Maths..."
-              className="h-9 w-full rounded-full border border-[#E5E7EB] bg-[#F7F8FA] pl-9 pr-4 text-sm text-[#111827] placeholder:text-[#6B7280] focus:border-[#E31E24] focus:bg-white focus:outline-none"
-            />
-          </form>
-        </div>
-
         {/* Mobile Menu Drawer */}
         {mobileMenuOpen && (
-          <div className="border-t border-[#E5E7EB] bg-white px-4 py-4 shadow-lg lg:hidden animate-vt-slide-up">
+          <div className="border-t border-[#E5E7EB] bg-white px-4 py-4 shadow-sm lg:hidden">
             <nav className="flex flex-col gap-1">
               <Link
                 href="/store"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-bold text-[#111827] hover:bg-[#FEF2F2] hover:text-[#E31E24]"
+                className="rounded-md px-3 py-2 text-sm font-bold text-[#111827] hover:bg-[#FEF2F2] hover:text-[#E31E24]"
               >
                 All ₹149 Store
               </Link>
               <Link
+                href="/store?board=CBSE"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-md px-3 py-2 text-sm font-medium text-[#1F2937] hover:bg-[#F7F8FA]"
+              >
+                CBSE Board (Classes 5–10)
+              </Link>
+              <Link
+                href="/store?board=ICSE"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-md px-3 py-2 text-sm font-medium text-[#1F2937] hover:bg-[#F7F8FA]"
+              >
+                ICSE Board (Classes 5–10)
+              </Link>
+              <Link
                 href="/ebooks"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-semibold text-[#111827] hover:bg-[#F7F8FA]"
+                className="rounded-md px-3 py-2 text-sm font-medium text-[#1F2937] hover:bg-[#F7F8FA]"
               >
-                eBooks
+                eBooks (₹149)
               </Link>
               <Link
                 href="/test-papers"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-semibold text-[#111827] hover:bg-[#F7F8FA]"
+                className="rounded-md px-3 py-2 text-sm font-medium text-[#1F2937] hover:bg-[#F7F8FA]"
               >
-                Test Papers
+                Test Papers (₹149)
               </Link>
               <Link
-                href="/store?type=combo"
+                href="/#offline-classes"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-semibold text-[#111827] hover:bg-[#F7F8FA]"
+                className="rounded-md px-3 py-2 text-sm font-medium text-[#1F2937] hover:bg-[#F7F8FA]"
               >
-                Combo Packs
-              </Link>
-              <Link
-                href="/#classes-banner"
-                onClick={() => setMobileMenuOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-semibold text-[#111827] hover:bg-[#F7F8FA]"
-              >
-                Offline &amp; Online Classes
+                Offline Centre (Santipur)
               </Link>
             </nav>
-
-            <div className="mt-4 border-t border-[#E5E7EB] pt-4">
-              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#6B7280]">
-                Quick Select Class
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {CLASSES.map((cls) => (
-                  <Link
-                    key={cls}
-                    href={`/store?class=${cls}`}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="rounded-full border border-[#E5E7EB] bg-[#F7F8FA] px-3 py-1 text-xs font-bold text-[#111827] hover:border-[#E31E24] hover:text-[#E31E24]"
-                  >
-                    Class {cls}
-                  </Link>
-                ))}
-              </div>
-            </div>
 
             <div className="mt-4 flex flex-col gap-2 border-t border-[#E5E7EB] pt-4 sm:flex-row">
               <a
                 href={`tel:${ENQUIRY_PHONE}`}
-                className="flex items-center justify-center gap-2 rounded-lg border border-[#E5E7EB] bg-[#F7F8FA] px-4 py-2.5 text-sm font-bold text-[#111827]"
+                className="flex h-10 items-center justify-center gap-2 rounded-full border border-[#E5E7EB] bg-[#F7F8FA] px-4 text-xs font-semibold text-[#111827]"
               >
-                <Phone className="h-4 w-4 text-[#E31E24]" />
+                <Phone className="h-3.5 w-3.5 text-[#E31E24]" strokeWidth={1.75} />
                 Call {ENQUIRY_PHONE_DISPLAY}
               </a>
               <button
@@ -350,20 +372,110 @@ export function Navbar() {
                   setMobileMenuOpen(false);
                   setLoginModalOpen(true);
                 }}
-                className="flex items-center justify-center gap-2 rounded-lg bg-[#E31E24] px-4 py-2.5 text-sm font-bold text-white"
+                className="flex h-10 items-center justify-center rounded-full bg-[#2B2D30] px-5 text-xs font-semibold text-white"
               >
-                <User className="h-4 w-4" />
-                Student Login
+                Login
               </button>
             </div>
           </div>
         )}
       </header>
 
-      {/* Clean Phase-2 Ready Login Modal */}
+      {/* Quick Search Modal (triggered by circular search button) */}
+      {searchModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#111827]/50 px-4 pt-20"
+          onClick={() => setSearchModalOpen(false)}
+        >
+          <div
+            className="w-full max-w-xl overflow-hidden rounded-lg border border-[#E5E7EB] bg-white shadow-md"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <form
+              onSubmit={handleSearchSubmit}
+              className="flex items-center gap-3 border-b border-[#E5E7EB] px-4 py-3"
+            >
+              <Search className="h-[18px] w-[18px] shrink-0 text-[#9CA3AF]" strokeWidth={1.75} />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search Class 5–10 eBooks, Test Papers, CBSE or ICSE..."
+                className="flex-1 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setSearchModalOpen(false)}
+                className="rounded p-1 text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827]"
+                aria-label="Close search"
+              >
+                <X className="h-4 w-4" strokeWidth={1.75} />
+              </button>
+            </form>
+
+            <div className="max-h-80 overflow-y-auto">
+              <div className="flex items-center justify-between bg-[#F7F8FA] px-4 py-2">
+                <span className="text-[11px] font-semibold uppercase tracking-wide text-[#6B7280]">
+                  {searchQuery.trim() ? "Matching Packs" : "Popular ₹149 Packs"}
+                </span>
+                <Link
+                  href={
+                    searchQuery.trim()
+                      ? `/store?q=${encodeURIComponent(searchQuery.trim())}`
+                      : "/store"
+                  }
+                  onClick={() => setSearchModalOpen(false)}
+                  className="text-xs font-semibold text-[#E31E24] hover:underline"
+                >
+                  View all
+                </Link>
+              </div>
+              {liveResults.length === 0 ? (
+                <p className="px-4 py-6 text-center text-sm text-[#6B7280]">
+                  No packs found for &ldquo;{searchQuery}&rdquo;.
+                </p>
+              ) : (
+                <ul className="divide-y divide-[#F3F4F6]">
+                  {liveResults.map((item) => (
+                    <li key={item.id}>
+                      <Link
+                        href={`/product/${item.slug}`}
+                        onClick={() => setSearchModalOpen(false)}
+                        className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-[#F9FAFB]"
+                      >
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#F3F4F6] text-[#111827]">
+                          {item.type === "ebook" ? (
+                            <BookOpen className="h-4 w-4 text-[#E31E24]" strokeWidth={1.75} />
+                          ) : (
+                            <FileText className="h-4 w-4 text-[#E31E24]" strokeWidth={1.75} />
+                          )}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-xs font-bold text-[#111827]">
+                            {item.title}
+                          </p>
+                          <p className="text-[11px] text-[#6B7280]">
+                            {item.board} • Class {item.classLevel} • {item.subject}
+                          </p>
+                        </div>
+                        <span className="shrink-0 text-xs font-extrabold text-[#111827] tabular-nums">
+                          ₹{item.price}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Phase-2 Ready Login Modal */}
       {loginModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/60 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/55 p-4"
           onClick={() => setLoginModalOpen(false)}
         >
           <div
@@ -372,49 +484,50 @@ export function Navbar() {
           >
             <div className="flex items-start justify-between">
               <div>
-                <span className="inline-block rounded-full bg-[#FEF2F2] px-2.5 py-0.5 text-[11px] font-bold text-[#E31E24]">
+                <span className="inline-block rounded bg-[#FEF2F2] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#E31E24]">
                   Student Portal
                 </span>
-                <h3 className="mt-2 font-heading text-xl font-extrabold text-[#111827]">
+                <h3 className="mt-2 font-heading text-xl font-bold text-[#111827]">
                   Login to Vigyan Tirtha
                 </h3>
                 <p className="mt-1 text-sm text-[#4B5563]">
-                  Student account sign-in &amp; My Library downloads will be enabled in Phase 2.
+                  Account sign-in and downloaded PDF library will be enabled in Phase 2.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setLoginModalOpen(false)}
-                className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827]"
+                className="rounded p-1.5 text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827]"
+                aria-label="Close login modal"
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" strokeWidth={1.75} />
               </button>
             </div>
 
             <div className="mt-5 space-y-3">
               <div>
-                <label className="mb-1 block text-xs font-bold text-[#374151]">
+                <label className="mb-1 block text-xs font-semibold text-[#374151]">
                   Mobile Number or Email
                 </label>
                 <input
                   type="text"
                   placeholder="Enter your 10-digit mobile number"
-                  className="h-11 w-full rounded-lg border border-[#E5E7EB] px-3.5 text-sm focus:border-[#E31E24] focus:outline-none focus:ring-2 focus:ring-[#E31E24]/15"
+                  className="h-11 w-full rounded-md border border-[#E5E7EB] px-3.5 text-sm focus:border-[#E31E24] focus:outline-none"
                 />
               </div>
               <button
                 type="button"
                 onClick={() => setLoginModalOpen(false)}
-                className="h-11 w-full rounded-lg bg-[#E31E24] text-sm font-bold text-white transition hover:bg-[#C4161C]"
+                className="h-11 w-full rounded-full bg-[#2B2D30] text-sm font-semibold text-white transition-colors hover:bg-[#111827]"
               >
-                Continue (Coming Soon in Phase 2)
+                Continue (Phase 2)
               </button>
               <a
                 href={`tel:${ENQUIRY_PHONE}`}
-                className="flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#E5E7EB] text-xs font-bold text-[#111827] hover:bg-[#F7F8FA]"
+                className="flex h-10 w-full items-center justify-center gap-2 rounded-full border border-[#E5E7EB] text-xs font-semibold text-[#111827] hover:bg-[#F7F8FA]"
               >
-                <Phone className="h-3.5 w-3.5 text-[#E31E24]" />
-                Need Help? Call {ENQUIRY_PHONE_DISPLAY}
+                <Phone className="h-3.5 w-3.5 text-[#E31E24]" strokeWidth={1.75} />
+                Call Enquiry: {ENQUIRY_PHONE_DISPLAY}
               </a>
             </div>
           </div>

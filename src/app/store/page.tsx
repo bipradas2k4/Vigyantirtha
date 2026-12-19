@@ -25,9 +25,9 @@ interface StorePageProps {
 }
 
 function parseType(value?: string): ProductType | undefined {
-  if (value === "ebook" || value === "test-paper" || value === "combo") {
-    return value;
-  }
+  if (value === "ebook" || value === "ebooks") return "ebook";
+  if (value === "test-paper" || value === "test-papers") return "test-paper";
+  if (value === "combo" || value === "combos") return "combo";
   return undefined;
 }
 
