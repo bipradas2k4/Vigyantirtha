@@ -32,7 +32,7 @@ export function StickyBuyCard({
   }
 
   return (
-    <div className="sticky top-24 rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-md sm:p-5">
+    <div className="sticky top-24 rounded-lg border border-[#E5E7EB] bg-white p-4 shadow-xs sm:p-5">
       <ProductCover product={product} size="detail" />
 
       {/* Price Block */}

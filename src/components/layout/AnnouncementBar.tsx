@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Sparkles, X } from "lucide-react";
+import { Tag, X } from "lucide-react";
 import { useState } from "react";
 
 export function AnnouncementBar() {
@@ -11,24 +11,24 @@ export function AnnouncementBar() {
 
   return (
     <div className="relative bg-[#E31E24] text-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-8 py-2 text-center text-xs font-semibold sm:text-[13px]">
-        <Sparkles className="hidden h-3.5 w-3.5 shrink-0 text-[#FDE047] sm:inline-block" />
+      <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-9 py-2 text-center text-xs font-medium sm:text-[13px]">
+        <Tag className="hidden h-3.5 w-3.5 shrink-0 text-white sm:inline-block" strokeWidth={1.75} />
         <p className="leading-snug">
-          🎉 <span className="font-bold">Flat ₹149 Store:</span> All CBSE &amp; ICSE eBooks &amp; Test Papers (Class 5–10) | Instant PDF Access{" "}
+          <span className="font-bold">Flat ₹149 Store:</span> All CBSE &amp; ICSE eBooks &amp; Test Papers (Class 5–10) | Instant PDF Access{" "}
           <Link
             href="/store"
-            className="ml-1.5 inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white underline-offset-2 transition hover:bg-white hover:text-[#E31E24]"
+            className="ml-1.5 inline-block rounded border border-white/40 bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-white transition-colors duration-150 hover:bg-white hover:text-[#E31E24]"
           >
-            Shop Now →
+            Shop Now
           </Link>
         </p>
         <button
           type="button"
           onClick={() => setVisible(false)}
           aria-label="Close announcement"
-          className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-white/80 transition hover:bg-white/15 hover:text-white"
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-white/80 transition-colors duration-150 hover:bg-white/15 hover:text-white"
         >
-          <X className="h-3.5 w-3.5" />
+          <X className="h-3.5 w-3.5" strokeWidth={1.75} />
         </button>
       </div>
     </div>

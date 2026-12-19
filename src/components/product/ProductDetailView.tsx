@@ -94,7 +94,7 @@ export function ProductDetailView({ product }: { product: Product }) {
           {/* Left Content Column (65%) */}
           <div className="space-y-6 lg:col-span-8">
             {/* Hero Product Summary */}
-            <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-xs sm:p-7">
+            <div className="rounded-lg border border-[#E5E7EB] bg-white p-5 shadow-xs sm:p-6">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-[#FEF2F2] px-2.5 py-0.5 text-[11px] font-extrabold text-[#E31E24]">
                   {product.typeLabel}
@@ -188,7 +188,7 @@ export function ProductDetailView({ product }: { product: Product }) {
             </div>
 
             {/* Sticky In-Page Section Tabs */}
-            <div className="rounded-2xl border border-[#E5E7EB] bg-white shadow-xs">
+            <div className="rounded-lg border border-[#E5E7EB] bg-white shadow-xs">
               <div className="no-scrollbar flex overflow-x-auto border-b border-[#E5E7EB] px-2 pt-2">
                 {SECTION_TABS.map((tab) => {
                   const active = activeTab === tab;
@@ -303,7 +303,7 @@ export function ProductDetailView({ product }: { product: Product }) {
             </div>
 
             {/* Admission / Enquiry Callout Strip */}
-            <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-[#111827] p-5 text-white sm:flex-row sm:items-center sm:p-6">
+            <div className="flex flex-col items-start justify-between gap-4 rounded-lg bg-[#111827] p-5 text-white sm:flex-row sm:items-center sm:p-6">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[#F97316]">
                   Vigyan Tirtha Enquiry Desk

@@ -14,11 +14,11 @@ export function PurchaseModal({ mode, product, onClose }: PurchaseModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/60 p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-2xl animate-vt-slide-up"
+        className="w-full max-w-md rounded-lg border border-[#E5E7EB] bg-white p-6 shadow-md"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">

@@ -460,11 +460,11 @@ export const PRODUCTS: Product[] = [
     description:
       "Build a rock-solid Class 10 ICSE foundation with clear Physics derivations, Chemistry balancing drills, and neatly labelled Biology notes.",
     coverTheme: {
-      from: "#1E1B4B",
-      via: "#4338CA",
-      to: "#111827",
-      accent: "#EEF2FF",
-      badgeBg: "#F97316",
+      from: "#1E293B",
+      via: "#1E293B",
+      to: "#0F172A",
+      accent: "#F1F5F9",
+      badgeBg: "#E31E24",
     },
     includedItems: [
       "1 Complete ICSE Class 9 Science eBook",
@@ -931,10 +931,10 @@ export const PRODUCTS: Product[] = [
     description:
       "Boost speed and accuracy in ICSE Class 8 Maths with graded worksheets covering Percentage, Profit & Loss, Algebraic Expressions, Geometry & Data Handling.",
     coverTheme: {
-      from: "#312E81",
-      via: "#4F46E5",
-      to: "#111827",
-      accent: "#EEF2FF",
+      from: "#0F172A",
+      via: "#1E3A5F",
+      to: "#0F172A",
+      accent: "#F1F5F9",
       badgeBg: "#E31E24",
     },
     includedItems: [
@@ -1242,10 +1242,10 @@ export const PRODUCTS: Product[] = [
     description:
       "A joyful, structured starter pack for Class 5 students covering core Arithmetic, everyday Science concepts, and Basic Computer fundamentals.",
     coverTheme: {
-      from: "#6B21A8",
-      via: "#9333EA",
-      to: "#111827",
-      accent: "#FAF5FF",
+      from: "#1E293B",
+      via: "#334155",
+      to: "#0F172A",
+      accent: "#F8FAFC",
       badgeBg: "#F97316",
     },
     includedItems: [
@@ -1369,36 +1369,39 @@ export const PRODUCTS: Product[] = [
 export const HERO_BANNERS = [
   {
     id: "banner-1",
-    badge: "BOARD EXAM 2026–27 SPECIAL",
+    badge: "BOARD EXAM 2026–27",
     title: "Class 10 Science & Maths Test Papers",
-    subtitle: "Chapter-wise tests + full-length mock papers with stepwise solutions",
+    subtitle: "Chapter-wise tests and full-length mock papers with step-by-step solutions",
     priceText: "Only ₹149",
     mrpText: "₹499",
     href: "/test-papers",
     cta: "Explore Test Papers",
-    bgClass: "from-[#991B1B] via-[#E31E24] to-[#111827]",
+    bgClass: "bg-[#111827]",
+    accentBar: "bg-[#E31E24]",
   },
   {
     id: "banner-2",
-    badge: "INSTANT PDF ACCESS",
+    badge: "INSTANT PDF DOWNLOAD",
     title: "Chapter-Wise Science & Maths eBooks",
-    subtitle: "CBSE & ICSE Classes 5–10 notes, diagrams & solved numericals",
+    subtitle: "CBSE & ICSE Classes 5–10 notes, diagrams, and solved numericals",
     priceText: "Flat ₹149",
     mrpText: "₹499",
     href: "/ebooks",
     cta: "Browse All eBooks",
-    bgClass: "from-[#111827] via-[#1E3A8A] to-[#0F172A]",
+    bgClass: "bg-[#1E293B]",
+    accentBar: "bg-[#F97316]",
   },
   {
     id: "banner-3",
-    badge: "HIGH-VALUE COMBO PACKS",
+    badge: "VALUE COMBO PACKS",
     title: "eBooks + Test Papers Together",
-    subtitle: "Complete exam readiness for CBSE & ICSE students at one flat price",
+    subtitle: "Complete chapter revision and mock test practice at one flat price",
     priceText: "Only ₹149",
     mrpText: "₹599",
     href: "/store?type=combo",
     cta: "View Combo Packs",
-    bgClass: "from-[#1E2022] via-[#7C2D12] to-[#E31E24]",
+    bgClass: "bg-[#7F1D1D]",
+    accentBar: "bg-[#111827]",
   },
 ];
 

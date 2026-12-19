@@ -293,7 +293,7 @@ export function StoreCatalog({
 
             {/* Product Grid */}
             {filteredProducts.length === 0 ? (
-              <div className="mt-6 rounded-2xl border border-dashed border-[#D1D5DB] bg-white p-12 text-center">
+              <div className="mt-6 rounded-lg border border-dashed border-[#D1D5DB] bg-white p-10 text-center">
                 <p className="font-heading text-lg font-extrabold text-[#111827]">
                   No packs match your filters
                 </p>

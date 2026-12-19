@@ -78,11 +78,11 @@ export function MobileFilterBar({
       {/* Slide-Up Drawer */}
       {drawer && (
         <div
-          className="fixed inset-0 z-50 flex items-end bg-[#111827]/60 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-50 flex items-end bg-[#111827]/60 lg:hidden"
           onClick={() => setDrawer(null)}
         >
           <div
-            className="max-h-[82vh] w-full overflow-y-auto rounded-t-2xl bg-white p-5 shadow-2xl animate-vt-slide-up"
+            className="max-h-[82vh] w-full overflow-y-auto rounded-t-lg bg-white p-5 shadow-md"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between border-b border-[#E5E7EB] pb-3">

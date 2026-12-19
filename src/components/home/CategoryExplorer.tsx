@@ -97,8 +97,8 @@ const CATEGORY_CARDS: CategoryCardItem[] = [
     tags: ["Classes 5–10", "₹149"],
     href: "/store?subject=Computer+%2F+IT",
     icon: Cpu,
-    iconBg: "bg-[#F5F3FF]",
-    iconColor: "text-[#7C3AED]",
+    iconBg: "bg-[#F3F4F6]",
+    iconColor: "text-[#1E293B]",
     groups: ["All", "CBSE Board", "ICSE Board", "Computer / IT"],
   },
   {
@@ -180,7 +180,7 @@ export function CategoryExplorer() {
               <Link
                 key={card.title}
                 href={card.href}
-                className="group flex flex-col rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#E31E24]/40 hover:shadow-md"
+                className="group flex flex-col rounded-lg border border-[#E5E7EB] bg-white p-4 shadow-xs transition-shadow duration-150 hover:border-[#D1D5DB] hover:shadow-sm"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div
