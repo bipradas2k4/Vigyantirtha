@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { Baloo_2, Hind_Siliguri, Nunito } from "next/font/google";
+import { Hind_Siliguri, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const baloo2 = Baloo_2({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-heading",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-plus-jakarta",
   display: "swap",
 });
 
-const nunito = Nunito({
+const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-sans",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -24,9 +24,18 @@ const hindSiliguri = Hind_Siliguri({
 });
 
 export const metadata: Metadata = {
-  title: "Vigyan Tirtha Science Academy | Student Registration & Admission Portal",
+  title: "Vigyan Tirtha | CBSE & ICSE eBooks & Test Papers at Flat ₹149",
   description:
-    "Official student registration, admission and fee payment portal for Vigyan Tirtha Science Academy (CBSE & ICSE, Online Classes in Nadia & Offline Home Tuition in Shantipur).",
+    "Vigyan Tirtha Science Academy — Master Mathematics, Science (Physics, Chemistry, Biology) & Computer/IT for Classes 5 to 10 (CBSE & ICSE) with instant PDF eBooks and Test Papers at a flat ₹149.",
+  keywords: [
+    "Vigyan Tirtha",
+    "Vigyan Tirtha Science Academy",
+    "CBSE eBooks",
+    "ICSE eBooks",
+    "Class 10 Test Papers",
+    "Santipur Nadia coaching",
+    "Science Maths eBooks 149",
+  ],
 };
 
 export default function RootLayout({
@@ -37,9 +46,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${baloo2.variable} ${nunito.variable} ${hindSiliguri.variable}`}
+      className={`${plusJakartaSans.variable} ${inter.variable} ${hindSiliguri.variable}`}
     >
-      <body className="min-h-screen bg-[#FFF8F0] font-sans text-[#14253D] antialiased selection:bg-[#F3CB68]/40 selection:text-[#14253D]">
+      <body className="min-h-screen bg-white font-sans text-[#111827] antialiased selection:bg-[#FEF2F2] selection:text-[#E31E24]">
         {children}
       </body>
     </html>

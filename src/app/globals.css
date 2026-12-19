@@ -1,22 +1,35 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-heading), var(--font-sans), ui-sans-serif, sans-serif;
-  --font-bengali: var(--font-bengali), var(--font-sans), sans-serif;
-  --color-cream: #FFF8F0;
-  --color-navy: #14253D;
-  --color-border-blue: #7298B5;
-  --color-secondary-blue: #7198B5;
-  --color-pastel-pink: #F4B4A6;
-  --color-warm-yellow: #F3CB68;
-  --color-soft-green: #6B9B72;
+  --font-sans: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-bengali: var(--font-bengali), var(--font-plus-jakarta), ui-sans-serif, sans-serif;
+
+  /* Adda247-Inspired Design System Tokens */
+  --color-brand-red: #E31E24;
+  --color-brand-red-hover: #C4161C;
+  --color-brand-red-light: #FEF2F2;
+  --color-navy-dark: #111827;
+  --color-charcoal: #1E2022;
+  --color-surface-alt: #F7F8FA;
+  --color-surface-muted: #F3F4F6;
+  --color-offer-amber: #F97316;
+  --color-offer-amber-light: #FFF7ED;
+  --color-trust-green: #16A34A;
+  --color-border-subtle: #E5E7EB;
+  --color-text-primary: #111827;
+  --color-text-secondary: #4B5563;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: #FFF8F0;
-  color: #14253D;
+  background-color: #FFFFFF;
+  color: #111827;
   font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
 }
 
 .font-heading {
@@ -27,11 +40,39 @@ body {
   font-family: var(--font-bengali), var(--font-sans), sans-serif;
 }
 
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbar for horizontal carousels while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes vt-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-vt-slide-up {
+  animation: vt-slide-up 0.25s ease-out both;
+}
+
 @media print {
   .no-print {
     display: none !important;
   }
   body {
-    background: #ffffff !important;
+    background: #FFFFFF !important;
   }
 }
