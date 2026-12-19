@@ -1,4 +1,5 @@
-import { BookOpen, Calculator, Cpu, FileText, FlaskConical } from "lucide-react";
+import Image from "next/image";
+import { BookOpen, FileText } from "lucide-react";
 import type { Product } from "@/data/products";
 
 interface ProductCoverProps {
@@ -6,31 +7,56 @@ interface ProductCoverProps {
   size?: "card" | "detail";
 }
 
-export function ProductCover({ product, size = "card" }: ProductCoverProps) {
-  const SubjectIcon =
-    product.subject === "Mathematics"
-      ? Calculator
-      : product.subject === "Science"
-        ? FlaskConical
-        : Cpu;
+function getCoverImage(product: Product): string {
+  if (product.type === "test-paper") {
+    return "/images/products/test-paper-cover.jpg";
+  }
+  if (product.subject === "Mathematics") {
+    return "/images/products/maths-cover.jpg";
+  }
+  if (product.subject === "Computer / IT") {
+    return "/images/products/computer-cover.jpg";
+  }
+  return "/images/products/science-cover.jpg";
+}
 
+export function ProductCover({ product, size = "card" }: ProductCoverProps) {
   const isEbook = product.type === "ebook";
   const topStripeColor = product.coverTheme.from;
+  const coverSrc = getCoverImage(product);
 
   return (
     <div
       className={`relative aspect-video w-full overflow-hidden border-b border-[#E5E7EB] bg-[#FAFAFA] ${
         size === "detail" ? "rounded-lg border" : "rounded-t-lg"
       }`}
-      style={{
-        backgroundImage:
-          "linear-gradient(to right, rgba(209,213,219,0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(209,213,219,0.35) 1px, transparent 1px)",
-        backgroundSize: "18px 18px",
-      }}
     >
-      {/* Solid Editorial Spine / Top Band */}
+      {/* Real 16:9 Studio Editorial Backdrop */}
+      <Image
+        src={coverSrc}
+        alt={`${product.board} Class ${product.classLevel} ${product.subject}`}
+        fill
+        quality={95}
+        sizes={
+          size === "detail"
+            ? "(max-width: 1024px) 100vw, 420px"
+            : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
+        }
+        className="object-cover object-center"
+      />
+
+      {/* Subtle left-side readability veil over the open desk space only */}
       <div
-        className="flex h-7 items-center justify-between px-3 text-white"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.82) 52%, rgba(255,255,255,0.08) 100%)",
+        }}
+      />
+
+      {/* Solid Editorial Top Spine Band */}
+      <div
+        className="relative z-10 flex h-7 items-center justify-between px-3 text-white"
         style={{ backgroundColor: topStripeColor }}
       >
         <div className="flex items-center gap-1.5">
@@ -52,16 +78,17 @@ export function ProductCover({ product, size = "card" }: ProductCoverProps) {
         </span>
       </div>
 
-      {/* Main Editorial Cover Body */}
-      <div className="relative flex h-[calc(100%-1.75rem)] items-center justify-between gap-3 px-4 py-3">
-        {/* Left: Sharp Editorial Title Block */}
-        <div className="min-w-0 flex-1 border-l-[3px] border-[#E31E24] pl-3">
+      {/* Left-Aligned Crisp Editorial Typography */}
+      <div className="relative z-10 flex h-[calc(100%-1.75rem)] items-center px-4 py-3">
+        <div className="max-w-[65%] border-l-[3px] border-[#E31E24] pl-3">
           <p className="text-[10px] font-semibold uppercase tracking-wide text-[#4B5563]">
             Vigyan Tirtha • {product.subject}
           </p>
           <p
             className={`mt-1 font-heading font-extrabold leading-tight tracking-tight text-[#111827] ${
-              size === "detail" ? "text-base sm:text-lg" : "text-[14px] sm:text-[15px]"
+              size === "detail"
+                ? "text-base sm:text-lg"
+                : "text-[14px] sm:text-[15px]"
             }`}
           >
             {product.shortTitle}
@@ -71,20 +98,8 @@ export function ProductCover({ product, size = "card" }: ProductCoverProps) {
           </p>
         </div>
 
-        {/* Right: Structured Mini Booklet Emblem */}
-        <div className="flex h-16 w-14 shrink-0 flex-col items-center justify-center rounded-md border border-[#D1D5DB] bg-white text-[#111827] shadow-xs">
-          <SubjectIcon
-            className="h-5 w-5"
-            style={{ color: topStripeColor }}
-            strokeWidth={1.75}
-          />
-          <span className="mt-1 text-[9px] font-bold uppercase tracking-wide text-[#4B5563]">
-            PDF
-          </span>
-        </div>
-
         {/* Crisp Corner Price Ribbon */}
-        <div className="absolute bottom-2 right-2.5 rounded bg-[#E31E24] px-2 py-0.5 text-[10px] font-bold tracking-wide text-white tabular-nums">
+        <div className="absolute bottom-2.5 right-2.5 rounded bg-[#E31E24] px-2 py-0.5 text-[10px] font-bold tracking-wide text-white tabular-nums shadow-xs">
           FLAT ₹{product.price}
         </div>
       </div>
